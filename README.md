@@ -5,8 +5,8 @@
 > **이번 주 AI가 고른 순위표가 5분 액션 던전이 됩니다.**
 > GenRank.com API v2의 주간 AI 순위·AI별 언급·인용 출처·주간 이력·질문을 **게임 규칙으로 변환한** 웹 액션 로그라이트 프로토타입.
 
-- **현재 상태: `[샘플 데이터 · API 연결 전]`** — `data/genrank-snapshot.json` 은 GenRank API v2 응답 구조를 그대로 담은 **개발용 샘플 데이터**입니다(`"sample": true`, 도메인은 RFC 2606 예약 `.example` TLD, 이름·점수·멘션은 가상). 화면 곳곳(타이틀·탑 입구·HUD·데이터 팝업·결과·면책 문구)에 `[샘플 데이터 · API 연결 전]` 이 표시됩니다.
-- API 키를 발급해 `scripts/fetch_genrank.mjs` 를 한 번 실행하면 **게임 코드 수정 0줄**로 같은 파일이 실데이터로 덮어써지고(`"sample": false`), 샘플 표시가 사라집니다.
+- **현재 상태(2026-12-28): 실데이터 배포 완료** — 라이브 사이트 https://didvudrb-tech.github.io/rank-spire/ , 공개 저장소 https://github.com/didvudrb-tech/rank-spire . `data/genrank-snapshot.json` 은 GenRank API v2 실데이터입니다(`"sample": false`, 측정 주 `2026-12-27`, 방법론 v7.3, 첫 화면 탑 3개: `software-ai-assistants` AI 어시스턴트 및 챗봇 / `places-travel` 여행지 및 관광 / `content-gaming-indie` 인디 게임 — 실제 API `/categories` 657개 중 선택).
+- 샘플 표시(`[샘플 데이터 · API 연결 전]`)는 실데이터 연결로 화면에서 사라졌습니다. 스냅샷을 다시 만드는 명령은 `scripts/fetch_genrank.mjs` 하나이며 게임 코드는 수정하지 않습니다.
 - 데이터 출처: **출처: GenRank.com** · API 문서: https://www.genrank.com/api/v2/docs.md
 
 ---
@@ -36,7 +36,7 @@ python3 -m http.server 8080
 
 ### 한 판의 흐름 (프로토타입 5층)
 
-1. **타이틀** — 오늘의 탑 3개 카테고리(샘플: AI 검색 도구 / 국내 여행 / 인디 게임 엔진), 측정 주, `[샘플 데이터 · API 연결 전]`, `출처: GenRank.com`.
+1. **타이틀** — 오늘의 탑 3개 카테고리(실데이터: AI 어시스턴트 및 챗봇 / 여행지 및 관광 / 인디 게임), 측정 주, `출처: GenRank.com`.
 2. **탑 입구** — 5층 단면도(1위는 `???`), 층별 순위·직전 주 변동 태그(▲ 돌풍 정예 / ▼ 흔들리는 자 / NEW 새 얼굴 / –), 약점 룬 미리보기, 영웅 3종(기사·협객·천마) 선택.
 3. **전투(1~4층)** — 각 층의 수호자는 그 순위 이름을 문패로 단 존재. `rankings`의 순위 = 층, `previous_rank` 변동 = 정예/흔들림 변형, `matrix`의 지배 서페이스 = 공격 패턴, **가장 적게 부른 서페이스 = 약점 룬**. 약점 룬으로 실드를 깨면 `실드 브레이크!` → 1.2~1.6초 무방비(피해 1.5배).
 4. **층 클리어 → 데이터 스냅샷 팝업** — 순위·점수·직전 주 변동, AI 6곳별 멘션 수/시도 수(막대), 5주 순위 추이 그래프, 이 층의 인용 출처 Top 3(대표 페이지 링크), `GenRank에서 이 이름 보기`(`/ko-kr/e/{slug}`)·`질문 원문`(`/ko-kr/q/{slug}`)·`카테고리 전체 순위`(`/ko-kr/c/{key}`) 원문 링크, 측정 주·출처·면책.
@@ -129,12 +129,12 @@ build/rank-spire/
 2. **GitHub 공개 저장소 + Secret 등록**
    - 공개 저장소: https://github.com/didvudrb-tech/rank-spire (이 폴더 `build/rank-spire/` 내용이 `main` 브랜치에 push되어 있습니다)
    - 라이브 사이트: https://didvudrb-tech.github.io/rank-spire/ (GitHub Pages, 소스: GitHub Actions)
-   - **API 키를 받으면 (사용자 본인)**: 저장소 **Settings → Secrets and variables → Actions → New repository secret**: Name `GENRANK_API_KEY`, Value `grk_…` 를 등록하면 다음 실행부터 실데이터로 갱신됩니다. 아직 시크릿이 없으면 워크플로는 fetch 단계를 건너뛰고 저장소의 샘플 스냅샷(`"sample": true`)을 그대로 배포합니다.
+   - **API 키를 받으면 (사용자 본인)**: 저장소 **Settings → Secrets and variables → Actions → New repository secret**: Name `GENRANK_API_KEY`, Value `grk_…` 를 등록하면 다음 실행부터 자동으로 실데이터 스냅샷이 갱신됩니다. 아직 시크릿이 없으면 워크플로는 fetch 단계를 건너뛰고 저장소에 커밋된 `data/genrank-snapshot.json` 을 그대로 배포합니다.
    - **Settings → Pages → Source: GitHub Actions** 로 설정되어 있습니다. (`.github/workflows/genrank-weekly.yml` 이 포함되어 있습니다.)
-   - (선택) **Settings → Variables** 에 `GENRANK_FEATURED_KEYS = ai-search-tools,domestic-travel,indie-game-engines` — 실제 561개 카테고리 중 어떤 3개를 첫 화면 탑으로 쓸지 지정. `GET /categories` 로 키를 고를 수 있습니다.
+   - (선택) **Settings → Variables** 에 `GENRANK_FEATURED_KEYS = software-ai-assistants,places-travel,content-gaming-indie` — 실제 657개 카테고리 중 어떤 3개를 첫 화면 탑으로 쓸지 지정. `GET /categories` 로 키를 고를 수 있습니다.
 3. **스냅샷 갱신 실행 → 확인**
    - 저장소 **Actions → "GenRank weekly snapshot + Pages" → Run workflow** 1회 수동 실행(월요일이 아니어도 됩니다; 일요일 KST 는 일 한도가 낮으니 피하세요). 이후 매주 월요일 09:00 KST 자동 실행.
-   - `data/genrank-snapshot.json` 이 커밋되며 `"sample": false`, `featured` 가 실제 카테고리로 바뀌면 화면의 `[샘플 데이터 · API 연결 전]` 표시가 사라지고 실제 순위·멘션·인용으로 탑이 세워집니다. 배포 URL(Actions 의 pages URL)에서 플레이 확인.
+   - `data/genrank-snapshot.json` 이 커밋되며 `"sample": false`, `featured` 가 실제 카테고리로 바뀌면 화면의 `[샘플 데이터 · API 연결 전]` 표시가 사라지고 실제 순위·멘션·인용으로 탑이 세워집니다. 배포 URL(Actions 의 pages URL)에서 플레이 확인. (2026-12-28 현재 이 스냅샷은 이미 실데이터로 커밋되어 있습니다.)
    - 로컬에서 먼저 확인하려면 Node 20+ 로:
      ```bash
      cd build/rank-spire
@@ -142,7 +142,7 @@ build/rank-spire/
      GENRANK_API_KEY=grk_... node scripts/fetch_genrank.mjs             # 스냅샷 덮어쓰기
      ```
 
-> ⚠️ 이 프로토타입은 **GitHub 공개 저장소 + Pages(샘플 데이터)** 까지만 배포된 상태입니다. **공모전 최종 접수·YouTube 업로드·GenRank API 키 발급**은 아직 하지 않았고 모두 사용자 계정으로 직접 하실 단계입니다. API 키·`.env` 등 민감 정보는 저장소에 넣지 않았습니다(`grk_` 실제 키 0건).
+> ⚠️ 이 프로토타입은 **GitHub 공개 저장소 + Pages(실데이터 스냅샷)** 로 배포된 상태입니다. **공모전 최종 접수·YouTube 업로드**는 아직 하지 않았고 사용자 계정으로 직접 하실 단계입니다. API 키·`.env` 등 민감 정보는 저장소에 넣지 않았습니다(`grk_` 실제 키 0건).
 
 ### 사용한 GenRank API v2 경로
 
@@ -195,20 +195,20 @@ build/rank-spire/
 - 모바일 390×844(touch): 타이틀 → 탑 입구 → 전투, 가상 스틱 이동, 터치 스킬 버튼(파이어볼·낙뢰·성광·검풍·대시), HUD 가로 넘침 0, 콘솔 오류 0.
 - 밸런스 참고(자동 플레이): 기사로 AI 검색 도구 탑 약 50~75초 클리어(전투 시간 약 60초), 천마·협객 봇은 조작에 따라 보스에서 패배하는 런도 확인했습니다. 사람이 직접 하면 예고 표시를 피하기 쉬워 더 여유 있습니다. 층 클리어 시 체력 30% 회복, 성광 `I` 는 마나 20으로 체력 14 회복(쿨 2.8초), 보스 페이즈 전환 때 8% 회복.
 - 스크린샷 합성: `downloads/rank-spire-proto-preview.png` (타이틀·보스전·유물 3택1·데이터 스냅샷·결과·모바일 3컷).
-- **참고(미검증)**: 이 작업 환경에는 Node.js가 없어 `scripts/fetch_genrank.mjs` 를 실제로 실행하지는 못했습니다(구문·경로·헤더·재시도·스냅샷 스키마는 API v2 문서와 대조해 작성, 정적 점검 A11·A12 로 구성요소 확인). 실제 키로 처음 실행할 때는 `--dry-run` 으로 먼저 확인하시길 권합니다.
+- **실데이터 스냅샷 확인(2026-12-28)**: Node.js 20.18.1 로 `scripts/fetch_genrank.mjs --dry-run` → 실제 갱신(요청 21회, `errors: 0`, 최신 완료 주 `2026-12-27`·직전 주 `2026-12-20`·방법론 `v7.3`, featured 3개 카테고리). 이전에 샘플 스냅샷의 가상 키(`ai-search-tools` 등)를 쓰던 기본값을 실제 API 카테고리 키로 바꾸고, 같은 주의 완료 run이 여러 개일 때 직전 주를 잘못 잡던 부분을 고쳤습니다. 샘플 카테고리가 실데이터 스냅샷에 섞여 들어가지 않도록 정리했습니다. `docs/preview.png` 와 `downloads/rank-spire-proto-preview.png` 는 샘플 데이터 시절 캡처입니다.
 
 ---
 
 ## 8. 면책·라이선스·AI 사용 범위
 
-- **데이터**: GenRank.com Data(GenRank API v2 응답). 출처 표기 `출처: GenRank.com`. 현재 파일은 샘플이며(`sample: true`) 실제 GenRank.com의 결론이 아닙니다. API 문서의 라이선스 규칙에 따라 ① 변형·재가중 값을 GenRank.com의 결론처럼 제시하지 않고(화면마다 "게임 규칙 변환은 자체 설계" 명시), ② 브랜드 보증을 암시하지 않으며, ③ 지수 전체 목록·덤프·내보내기 기능을 만들지 않고(스냅샷은 상위 항목만, 전체 순위는 항상 GenRank.com 원문 링크로), ④ 키는 서버 측에만 둡니다.
+- **데이터**: GenRank.com Data(GenRank API v2 응답). 출처 표기 `출처: GenRank.com`. 현재 파일은 2026-12-27 측정 주 실데이터(`sample: false`)이고, 화면의 게임 규칙 변환은 자체 설계이며 GenRank.com의 결론이 아닙니다. API 문서의 라이선스 규칙에 따라 ① 변형·재가중 값을 GenRank.com의 결론처럼 제시하지 않고(화면마다 "게임 규칙 변환은 자체 설계" 명시), ② 브랜드 보증을 암시하지 않으며, ③ 지수 전체 목록·덤프·내보내기 기능을 만들지 않고(스냅샷은 상위 항목만, 전체 순위는 항상 GenRank.com 원문 링크로), ④ 키는 서버 측에만 둡니다.
 - **에셋**: 자체 제작 에셋팩(6·11·10·2·3·5호) 라이선스 원문 `public/assets/licenses/`. 원작 게임 리소스 0바이트, 외부 이미지 0, 생성형 AI 이미지·오디오 0.
 - **폰트**: 웹폰트 미사용, 시스템 폰트만 참조(Noto CJK 계열은 SIL OFL 1.1).
 - **AI 도구 사용 범위**: 기획·코드 작성·문서·검증 스크립트에 AI 도우미(Pickle/Claude 계열 코딩 도우미)를 사용했습니다. 코드·설계·에셋 선별은 이 저장소에 그대로 공개되며, 게임 런타임에는 LLM·외부 API 호출이 없습니다(정적 스냅샷만 사용).
 
 ## 9. 알려진 한계 / 다음 단계
 
-- 프로토타입은 **5층 · 카테고리 3개(샘플)** 입니다. 실데이터 연결 시 첫 화면 탑은 `GENRANK_FEATURED_KEYS` 로 고른 3개 카테고리이며, 561개 전체 카테고리 검색·선택 UI 는 다음 단계입니다.
+- 프로토타입은 **5층 · 카테고리 3개(실데이터, 2026-12-27 주)** 입니다. 첫 화면 탑은 `GENRANK_FEATURED_KEYS`(기본 `software-ai-assistants,places-travel,content-gaming-indie`)로 고른 3개 카테고리이며, 657개 전체 카테고리 검색·선택 UI 는 다음 단계입니다.
 - 카테고리·브랜드·질문별 정적 페이지(`/tower/{key}`·`/brand/{slug}`·`/q/{slug}`)와 페이지별 OG·`sitemap.xml` 자동 생성, 공유 카드 PNG 는 아직 없습니다(현재 `sitemap.xml` 은 루트 1개, OG 는 대표 1장).
 - BGM 은 5호 팩의 짧은 2마디 루프를 그대로 반복합니다.
 - 공모전 제출물(배포 URL·GitHub 커밋 주소·시연 영상·작품 설명)은 아직 만들지 않았습니다 — 사용자 계정 작업이 필요한 단계입니다.

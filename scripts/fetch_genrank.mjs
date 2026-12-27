@@ -53,8 +53,9 @@ const API_KEY = process.env.GENRANK_API_KEY || '';
 const THROTTLE_MS = Number(process.env.GENRANK_THROTTLE_MS ?? 2200);
 const MAX_FEATURED = Number(process.env.GENRANK_MAX_FEATURED ?? 3);
 const DRY_RUN = process.argv.includes('--dry-run');
-const DEFAULT_FEATURED = ['ai-search-tools', 'domestic-travel', 'indie-game-engines'];
-const CATEGORY_ICONS = { 'ai-search-tools': 'chip', 'domestic-travel': 'balloon', 'indie-game-engines': 'gamepad' };
+// 실제 GenRank API v2 /categories 의 카테고리 키 (2026-12-27 기준 657개 중 기본 3개)
+const DEFAULT_FEATURED = ['software-ai-assistants', 'places-travel', 'content-gaming-indie'];
+const CATEGORY_ICONS = { 'software-ai-assistants': 'chip', 'places-travel': 'balloon', 'content-gaming-indie': 'gamepad', 'software-ai': 'chip', 'content-gaming': 'gamepad' };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -186,8 +187,10 @@ async function main() {
   }
   const latest = completed[0];
   const weekStart = latest.week_start;
-  const previousWeek = completed[1]?.week_start || prevSnap?.previous_week || null;
-  const methodologyVersion = prevSnap?.methodology_version || '7.0';
+  // 같은 주에 완료 run 이 여러 개일 수 있으므로 '서로 다른 측정 주' 기준으로 직전 주를 고릅니다.
+  const distinctWeeks = [...new Set(completed.map((r) => r.week_start))].sort().reverse();
+  const previousWeek = distinctWeeks[1] || prevSnap?.previous_week || null;
+  const methodologyVersion = runs?.meta?.methodology_version || prevSnap?.methodology_version || '7.3';
   console.log(`   최신 완료 주: ${weekStart} (직전 ${previousWeek})`);
 
   console.log('2) /models, /categories');
@@ -201,9 +204,11 @@ async function main() {
   const allCats = categoriesResp?.categories || [];
   console.log(`   카테고리 ${allCats.length}개, 서페이스 ${(models?.models || []).length}곳`);
 
+  // 샘플 스냅샷의 featured(가상 키)는 쓰지 않고, 실데이터 스냅샷의 featured만 이어 씁니다.
+  const prevFeatured = Array.isArray(prevSnap?.featured) && !prevSnap?.sample ? prevSnap.featured : [];
   const wanted = (process.env.GENRANK_FEATURED_KEYS
     ? process.env.GENRANK_FEATURED_KEYS.split(',').map((s) => s.trim()).filter(Boolean)
-    : (prevSnap?.featured && prevSnap.featured.length ? prevSnap.featured : DEFAULT_FEATURED)
+    : (prevFeatured.length ? prevFeatured : DEFAULT_FEATURED)
   ).slice(0, MAX_FEATURED);
 
   const featured = [];
@@ -237,10 +242,13 @@ async function main() {
     process.exit(3);
   }
 
-  // 직전 스냅샷의 나머지 카테고리는 유지하고, featured 는 새로 수집한 값으로 덮어쓴다
+  // 직전 스냅샷(실데이터)의 featured 였다가 이번에 빠진 카테고리만 유지합니다.
+  // 샘플 스냅샷의 가상 카테고리(ai-search-tools 등)는 절대 끌고 오지 않습니다.
   const categories = {};
-  if (prevSnap?.categories) {
-    for (const k of Object.keys(prevSnap.categories)) categories[k] = prevSnap.categories[k];
+  if (prevSnap?.categories && !prevSnap?.sample) {
+    for (const k of prevFeatured) {
+      if (!featured.includes(k) && prevSnap.categories[k]) categories[k] = prevSnap.categories[k];
+    }
   }
   for (const key of featured) categories[key] = collected[key];
 
