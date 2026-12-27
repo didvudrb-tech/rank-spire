@@ -1,0 +1,94 @@
+
+# 순위탑: Rank Spire — 주간 GenRank 스냅샷 갱신 + GitHub Pages 배포
+# ----------------------------------------------------------------------------
+# 준비 (저장소 Settings 에서):
+#   1) Settings → Pages → Source: GitHub Actions  (이 저장소는 이미 설정되어 있습니다)
+#   2) Settings → Secrets and variables → Actions → New repository secret
+#      Name: GENRANK_API_KEY   Value: grk_...   (키는 저장소 파일·화면 어디에도 넣지 않습니다)
+#      → 시크릿이 없어도 이 워크플로는 실패하지 않고, 저장소에 있는
+#        data/genrank-snapshot.json (샘플 데이터)을 그대로 Pages 에 배포합니다.
+#   3) (선택) Variables → GENRANK_FEATURED_KEYS = 'ai-search-tools,domestic-travel,indie-game-engines'
+# 규칙: 한국어 지수는 일요일 00:00 KST 에 측정을 시작해 완료되므로, 일 한도가 낮은 일요일을 피해
+#       월요일 09:00 KST(cron 00:00 UTC)에 실행합니다. 수동 실행(workflow_dispatch)도 가능합니다.
+name: GenRank weekly snapshot + Pages
+
+on:
+  schedule:
+    - cron: '0 0 * * 1' # 매주 월요일 09:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  refresh-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      # 시크릿 존재 여부를 불리언으로만 노출합니다 (값 자체는 fetch 단계에서만 사용).
+      HAS_GENRANK_KEY: ${{ secrets.GENRANK_API_KEY != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        if: ${{ env.HAS_GENRANK_KEY == 'true' }}        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch GenRank API v2 snapshot
+        id: fetch
+        if: ${{ env.HAS_GENRANK_KEY == 'true' }}
+        continue-on-error: true
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+          GENRANK_THROTTLE_MS: '2200' # 개발 트랙 30 req/min 안전 간격 (~21회 호출)
+        run: node scripts/fetch_genrank.mjs
+
+      - name: Skip snapshot fetch (GENRANK_API_KEY secret not set)
+        if: ${{ env.HAS_GENRANK_KEY != 'true' }}
+        run: |
+          echo "GENRANK_API_KEY 시크릿이 아직 없습니다. 저장소의 기존 data/genrank-snapshot.json (샘플 데이터)을 그대로 배포합니다."
+
+      - name: Commit refreshed snapshot
+        if: ${{ env.HAS_GENRANK_KEY == 'true' && steps.fetch.outcome == 'success' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/genrank-snapshot.json
+          if git diff --cached --quiet; then
+            echo "스냅샷 변화 없음"
+          else
+            git commit -m "chore(data): weekly GenRank snapshot refresh"
+            git push
+          fi
+
+      - name: Stage static site
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp -r index.html src data public robots.txt sitemap.xml _site/
+
+      - name: Configure Pages        uses: actions/configure-pages@v5
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site' # index.html, src/, data/, public/, robots.txt, sitemap.xml 만 배포
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+
+
+
+
