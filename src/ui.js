@@ -17,6 +17,41 @@ const mmss = (sec) => {
 };
 const asset = (rel) => `public/assets/${rel}`;
 
+/* ---------------------------------------------------------------- 한국어 조사 헬퍼 */
+// 받침 유무에 따라 조사를 고릅니다. (을/를, 은/는, 이/가, 와/과, 으로/로)
+// 한글 음절은 종성(받침)으로 판정하고, 숫자·라틴 문자로 끝나는 이름은 한국어 읽기 끝소리로 판정합니다.
+//   '이 이름' → 받침 ㅁ(있음), '낙뢰' → 없음, '화염' → ㅁ(있음), '검풍' → ㅇ(있음)
+//   'Naver AI Briefing' → ng(ㅇ, 있음), 'Naver AI Tab' → b(ㅂ, 있음), 'GPT-6 Luna' → a(없음), 'Claude' → e(드, 없음)
+export function hasBatchim(word) {
+  const t = String(word ?? '').trim().replace(/[)\]"'”’]+$/, '');
+  if (!t) return false;
+  const last = t[t.length - 1];
+  const code = last.charCodeAt(0);
+  if (code >= 0xac00 && code <= 0xd7a3) return (code - 0xac00) % 28 !== 0; // 한글 음절
+  if (/[0-9]/.test(last)) return '013678'.includes(last); // 영·일·삼·육·칠·팔
+  const m = t.toLowerCase().match(/([a-z]+)$/);
+  if (m) {
+    const w = m[1];
+    // 한국어 표기에서 받침으로 끝나는 라틴 어미: -ng(ㅇ) -m(ㅁ) -b(ㅂ) -l(ㄹ) -n(ㄴ)
+    return /(ng|m|b|l|n)$/.test(w);
+  }
+  return false;
+}
+// 받침이 있으면 withBatchim, 없으면 withoutBatchim
+// 예: particle('이 이름', '을', '를') → '을', particle('낙뢰', '을', '를') → '를'
+export function particle(word, withBatchim, withoutBatchim) {
+  return hasBatchim(word) ? withBatchim : withoutBatchim;
+}
+// 으로/로 — 받침이 없거나 ㄹ 받침이면 '로', 그 밖의 받침이면 '으로'
+export function roParticle(word) {
+  const t = String(word ?? '').trim().replace(/[)\]"'”’]+$/, '');
+  if (!hasBatchim(t)) return '로';
+  const last = t[t.length - 1];
+  const code = last.charCodeAt(0);
+  if (code >= 0xac00 && code <= 0xd7a3 && (code - 0xac00) % 28 === 8) return '로'; // ㄹ 받침
+  return '으로';
+}
+
 /* ---------------------------------------------------------------- 타이틀 */
 export function renderTitle(snapshot, cards) {
   const info = sampleInfo(snapshot);
@@ -226,7 +261,8 @@ function historySvg(history) {
   const valid = pts.filter((p) => p.rank !== null && p.rank !== undefined);
   if (!valid.length) return '<div class="hist-empty">이전 측정 주 기록이 아직 없습니다 (이번 주 처음 순위권).</div>';
   // padR: 마지막 주 날짜 라벨(예: 12.27)이 가운데 정렬 기준으로 SVG 오른쪽 밖에서 잘리지 않도록 여유를 둡니다.
-  const W = 300, H = 88, padL = 22, padR = 18, top = 16, bottom = 62;
+  // top: 1위 점의 '1위' 라벨(점 위 8px)이 SVG 위쪽 밖으로 잘리지 않게 여유를 둡니다. padL: 왼쪽 축 '1위'와 첫 점 라벨이 겹치지 않게.
+  const W = 300, H = 88, padL = 30, padR = 20, top = 24, bottom = 62;
   const maxRank = Math.max(8, ...valid.map((p) => p.rank));
   const n = pts.length;
   const xOf = (i) => padL + (i / Math.max(1, n - 1)) * (W - padL - padR);
@@ -285,7 +321,7 @@ export function showDataModal({ tower, floorModel, info }) {
   }).join('');
   let legend = '';
   if (weak) {
-    legend = `<b>${esc(weak.name)}</b>는 이 카테고리 답변 ${weak.trials}번 중 ${weak.mentions}번(${pct(weak.ratio)})만 이 이름을 불렀습니다 → 약점 룬 <b>${RUNES[weak.rune].name}</b>.`
+    legend = `<b>${esc(weak.name)}</b>${particle(weak.name, '은', '는')} 이 카테고리 답변 ${weak.trials}번 중 ${weak.mentions}번(${pct(weak.ratio)})만 이 이름을 불렀습니다 → 약점 룬 <b>${RUNES[weak.rune].name}</b>.`
       + (dom ? ` 가장 많이 부른 곳은 <b>${esc(dom.name)}</b> (${pct(dom.ratio)})이며, 공격 패턴 '${esc(f.warden.patternName)}'의 근거입니다.` : '');
   } else {
     legend = '이 층의 AI별 언급 행렬(matrix) 데이터가 아직 없어 기본 약점 룬으로 진행했습니다.';
@@ -296,7 +332,7 @@ export function showDataModal({ tower, floorModel, info }) {
     + `<div class="ai-legend">${legend}<br><span style="color:#8a7a63">창: ${esc(win)} · <span class="sample-mini">${esc(tower.sampleLabel || '')}</span></span></div>`;
 
   // 순위 추이
-  $('data-history').innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#b9a98a;margin-bottom:4px"><span>${esc(histNote)}</span><span>점수 ${formatScore(f.entity.score)} · 간격 ${f.scoreGap}</span></div>${historySvg(f.history || [])}`;
+  $('data-history').innerHTML = `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;font-size:11.5px;color:#b9a98a;margin-bottom:4px"><span>${esc(histNote)}</span><span>점수 ${formatScore(f.entity.score)} · 간격 ${f.scoreGap}</span></div>${historySvg(f.history || [])}`;
 
   // 인용 출처
   const cites = f.topCitations || [];
@@ -417,7 +453,7 @@ export function showResult({ victory, tower, run, heroId, time, floorIndex, clea
     const b = bossFloor;
     const weak = b.warden.weakest, dom = b.warden.dominant;
     bossEl.innerHTML = `<b>꼭대기 1위 — ${esc(b.entity.name)}</b> (${formatScore(b.entity.score)}점)${b.isBoss ? ' · 정상의 수호자' : ''}<br>`
-      + (weak ? `${esc(weak.name)}는 ${weak.trials}번 중 ${weak.mentions}번(${pct(weak.ratio)})만 이 이름을 불렀고, ${dom ? `${esc(dom.name)}는 ${dom.trials}번 중 ${dom.mentions}번(${pct(dom.ratio)})` : ''} 불렀습니다.`
+      + (weak ? `${esc(weak.name)}${particle(weak.name, '은', '는')} ${weak.trials}번 중 ${weak.mentions}번(${pct(weak.ratio)})만 이 이름을 불렀고, ${dom ? `${esc(dom.name)}${particle(dom.name, '은', '는')} ${dom.trials}번 중 ${dom.mentions}번(${pct(dom.ratio)})` : ''} 불렀습니다.`
         : 'AI별 언급 데이터가 없는 카테고리였습니다.')
       + `<br><a href="${esc(b.urls.entity)}" target="_blank" rel="noopener">GenRank에서 ${esc(b.entity.name)} 보기 →</a>`;
     bossEl.classList.remove('hidden');
@@ -455,7 +491,8 @@ export function showPhaseBanner({ phase, total, rune, patternName, surface, boss
   $('pb-title').textContent = `제 ${phase} 페이즈 · 약점 룬: ${r.name}`;
   let text = '';
   if (surface) {
-    text = `이 카테고리에서 <b>${esc(surface.name)}</b>는 ${surface.trials}번 중 ${surface.mentions}번(${pct(surface.ratio)})만 <b>${esc(bossName || '이 이름')}</b>를 불렀습니다. 약점 룬 <b>${r.name}</b>으로 실드를 깨고, 새 공격 패턴 <b>${esc(patternName)}</b>을 피하세요.`;
+    const bossLabel = bossName || '이 이름';
+    text = `이 카테고리에서 <b>${esc(surface.name)}</b>${particle(surface.name, '은', '는')} ${surface.trials}번 중 ${surface.mentions}번(${pct(surface.ratio)})만 <b>${esc(bossLabel)}</b>${particle(bossLabel, '을', '를')} 불렀습니다. 약점 룬 <b>${r.name}</b>${roParticle(r.name)} 실드를 깨고, 새 공격 패턴 <b>${esc(patternName)}</b>${particle(patternName, '을', '를')} 피하세요.`;
   } else {
     text = `약점 룬 <b>${r.name}</b> · 공격 패턴 <b>${esc(patternName)}</b>`;
   }
