@@ -1,0 +1,75 @@
+MULTI-THEME RPG UI & HUD KIT — 4 THEMES (Asset Pack #10) — LICENSE v1.0
+===========================================================================
+
+ENGLISH
+-------
+1. GRANT OF LICENSE
+   Upon purchase/download you receive a non-exclusive, worldwide, perpetual license to use,
+   reproduce, modify and display the image files in this pack ("the Assets") for:
+   - personal and commercial projects, in unlimited number of games, apps, websites,
+     videos, streams, overlays, tabletop/RPG tools, prototypes, teaching materials and
+     client work;
+   - modification, recolouring, cropping, resizing, slicing (9-slice), animation and
+     integration into your own products, including products sold commercially.
+
+2. ATTRIBUTION
+   Not required (appreciated but optional).
+
+3. RESTRICTIONS
+   You may NOT:
+   - sell, sublicense, redistribute, share, publish or give away the Assets (or modified
+     versions of them) as files, asset packs, UI kits, templates, freebies, or in any way
+     that lets another person obtain the Assets as assets;
+   - upload the Assets to asset stores, marketplaces, file-sharing sites, source-code
+     repositories, or use them to train machine-learning / generative models;
+   - claim authorship or copyright of the original Assets;
+   - use the Assets in a way that suggests endorsement of your product by the author.
+
+4. EMBEDDED USE
+   Using the Assets inside compiled or packaged products (games, apps, websites) is
+   permitted; the restriction in section 3 applies to distribution of the Assets themselves.
+
+5. WARRANTY
+   The Assets are provided "as is", without warranty of any kind. The author is not liable
+   for any damages arising from their use.
+
+6. THIRD-PARTY NOTICES
+   No third-party images, game assets, textures or icons are included. All artwork was
+   procedurally generated from original code written for this pack. Text glyphs baked into
+   certain images (badge symbols, mockup labels) were rasterised using the following
+   SIL Open Font License 1.1 fonts — font files themselves are NOT included:
+     · Liberation Sans / Liberation Serif (Liberation Fonts, SIL OFL 1.1)
+     · Noto Sans CJK KR / Noto Serif CJK KR (Google / Adobe, SIL OFL 1.1)
+
+한국어
+------
+1. 사용 허가
+   구매/다운로드 즉시 이 팩의 이미지 파일("에셋")을 개인·상업 프로젝트에서 사용, 복제, 수정,
+   표시할 수 있는 비독점·전 세계·영구 라이선스가 부여됩니다. 게임, 앱, 웹사이트, 영상, 방송,
+   오버레이, TRPG 도구, 프로토타입, 교육 자료, 외주 작업 및 상업 판매 제품에 무제한으로 사용할 수 있습니다.
+   수정·리컬러·크롭·리사이즈·9-slice 분할·애니메이션 제작도 허용됩니다.
+
+2. 출처 표시
+   필수 아님(권장).
+
+3. 금지 사항
+   - 에셋 원본 또는 수정본을 파일·에셋팩·UI 키트·템플릿·무료 배포본 형태로 판매·재배포·공유·게시하는 행위
+   - 에셋을 에셋 스토어, 마켓플레이스, 파일 공유 사이트, 소스 저장소에 업로드하거나
+     머신러닝·생성형 모델 학습에 사용하는 행위
+   - 원본 에셋의 저작자를 자칭하거나 저작권을 주장하는 행위
+   - 제작자의 보증·후원을 받는 것처럼 오인하게 사용하는 행위
+
+4. 제품 내 포함 사용
+   게임·앱·웹사이트 등 완성된 제품 안에 포함해 사용하는 것은 허용됩니다. 3항의 제한은
+   에셋 파일 자체를 배포하는 행위에 적용됩니다.
+
+5. 보증
+   에셋은 "있는 그대로" 제공되며 어떠한 보증도 없습니다. 사용으로 인한 손해에 대해 제작자는
+   책임지지 않습니다.
+
+6. 제3자 고지
+   이 팩에는 외부 이미지·게임 추출 리소스·타사 텍스처·아이콘이 0건 포함되어 있습니다.
+   모든 그래픽은 이 팩을 위해 작성한 원본 코드로 절차 생성했습니다. 일부 이미지에 구워진 기호·글자
+   (퀘스트 배지 기호, 목업 라벨)는 SIL OFL 1.1 글꼴로 렌더했으며 글꼴 파일은 포함되지 않습니다:
+     · Liberation Sans / Liberation Serif (SIL OFL 1.1)
+     · Noto Sans CJK KR / Noto Serif CJK KR (SIL OFL 1.1)

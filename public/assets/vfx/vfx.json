@@ -1,0 +1,522 @@
+{
+ "slash_horizontal": {
+  "file": "vfx/slash_horizontal.webp",
+  "nameKo": "검기 가로 베기",
+  "nameEn": "Horizontal Slash",
+  "category": "melee",
+  "frames": 10,
+  "fps": 20,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 4,
+  "keyFrame": 4,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "slash_diagonal": {
+  "file": "vfx/slash_diagonal.webp",
+  "nameKo": "대각 크리티컬 베기",
+  "nameEn": "Diagonal Critical Slash",
+  "category": "melee",
+  "frames": 10,
+  "fps": 20,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 4,
+  "keyFrame": 5,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "slash_cross": {
+  "file": "vfx/slash_cross.webp",
+  "nameKo": "십자 X 슬래시",
+  "nameEn": "Cross X Slash",
+  "category": "melee",
+  "frames": 12,
+  "fps": 20,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 7,
+  "keyFrame": 7,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "whirlwind": {
+  "file": "vfx/whirlwind.webp",
+  "nameKo": "회전 휠윈드",
+  "nameEn": "Whirlwind Spin",
+  "category": "melee",
+  "frames": 12,
+  "fps": 20,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 5,
+  "keyFrame": 5,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "fireball": {
+  "file": "vfx/fireball.webp",
+  "nameKo": "파이어볼 발사체",
+  "nameEn": "Fireball Projectile",
+  "category": "fire",
+  "frames": 10,
+  "fps": 20,
+  "loop": true,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 0,
+  "keyFrame": 4,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "flame_explosion": {
+  "file": "vfx/flame_explosion.webp",
+  "nameKo": "화염 폭발",
+  "nameEn": "Flame Explosion",
+  "category": "fire",
+  "frames": 12,
+  "fps": 20,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 3,
+  "keyFrame": 5,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "red_spark_burst": {
+  "file": "vfx/red_spark_burst.webp",
+  "nameKo": "붉은 스파크 버스트",
+  "nameEn": "Red Spark Burst",
+  "category": "fire",
+  "frames": 10,
+  "fps": 24,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 1,
+  "keyFrame": 2,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "fire_whirl": {
+  "file": "vfx/fire_whirl.webp",
+  "nameKo": "화염 회오리",
+  "nameEn": "Fire Whirl",
+  "category": "fire",
+  "frames": 12,
+  "fps": 20,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 4,
+  "keyFrame": 5,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "lightning_strike": {
+  "file": "vfx/lightning_strike.webp",
+  "nameKo": "낙뢰 스트라이크",
+  "nameEn": "Lightning Strike",
+  "category": "lightning",
+  "frames": 12,
+  "fps": 24,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 3,
+  "keyFrame": 4,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "chain_lightning": {
+  "file": "vfx/chain_lightning.webp",
+  "nameKo": "연쇄 번개 아크",
+  "nameEn": "Chain Lightning Arc",
+  "category": "lightning",
+  "frames": 10,
+  "fps": 20,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 7,
+  "keyFrame": 6,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "stun_spark": {
+  "file": "vfx/stun_spark.webp",
+  "nameKo": "마비 스파크",
+  "nameEn": "Stun Spark",
+  "category": "lightning",
+  "frames": 10,
+  "fps": 24,
+  "loop": true,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 0,
+  "keyFrame": 4,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "lightning_orb": {
+  "file": "vfx/lightning_orb.webp",
+  "nameKo": "전격 구슬",
+  "nameEn": "Lightning Orb",
+  "category": "lightning",
+  "frames": 12,
+  "fps": 24,
+  "loop": true,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 0,
+  "keyFrame": 6,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "ice_lance": {
+  "file": "vfx/ice_lance.webp",
+  "nameKo": "빙결 창",
+  "nameEn": "Ice Lance",
+  "category": "ice",
+  "frames": 10,
+  "fps": 20,
+  "loop": true,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 0,
+  "keyFrame": 5,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "frost_nova": {
+  "file": "vfx/frost_nova.webp",
+  "nameKo": "서리 노바 고리",
+  "nameEn": "Frost Nova Ring",
+  "category": "ice",
+  "frames": 12,
+  "fps": 20,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 5,
+  "keyFrame": 5,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "ice_shard_burst": {
+  "file": "vfx/ice_shard_burst.webp",
+  "nameKo": "얼음 파편 폭발",
+  "nameEn": "Ice Shard Burst",
+  "category": "ice",
+  "frames": 10,
+  "fps": 20,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 3,
+  "keyFrame": 4,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "holy_light_pillar": {
+  "file": "vfx/holy_light_pillar.webp",
+  "nameKo": "성스러운 빛기둥",
+  "nameEn": "Holy Light Pillar",
+  "category": "holy",
+  "frames": 12,
+  "fps": 20,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 4,
+  "keyFrame": 5,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "heal_aura": {
+  "file": "vfx/heal_aura.webp",
+  "nameKo": "HP 초록 치유 오라",
+  "nameEn": "HP Heal Aura",
+  "category": "holy",
+  "frames": 12,
+  "fps": 18,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 0,
+  "keyFrame": 6,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "levelup_burst": {
+  "file": "vfx/levelup_burst.webp",
+  "nameKo": "레벨업 폭발 링",
+  "nameEn": "Level-Up Burst Ring",
+  "category": "holy",
+  "frames": 12,
+  "fps": 20,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 2,
+  "keyFrame": 4,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "golden_buff_rings": {
+  "file": "vfx/golden_buff_rings.webp",
+  "nameKo": "황금 버프 이중 고리",
+  "nameEn": "Golden Buff Double Rings",
+  "category": "holy",
+  "frames": 12,
+  "fps": 20,
+  "loop": true,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 0,
+  "keyFrame": 6,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "shadow_slash": {
+  "file": "vfx/shadow_slash.webp",
+  "nameKo": "그림자 베기",
+  "nameEn": "Shadow Slash",
+  "category": "dark",
+  "frames": 10,
+  "fps": 20,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "alpha+additive",
+  "hitFrame": 4,
+  "keyFrame": 4,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "curse_vortex": {
+  "file": "vfx/curse_vortex.webp",
+  "nameKo": "저주 보라 소용돌이",
+  "nameEn": "Curse Purple Vortex",
+  "category": "dark",
+  "frames": 12,
+  "fps": 20,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 0,
+  "keyFrame": 6,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "poison_mist": {
+  "file": "vfx/poison_mist.webp",
+  "nameKo": "독안개 퍼프",
+  "nameEn": "Poison Mist Puff",
+  "category": "dark",
+  "frames": 12,
+  "fps": 16,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "alpha+additive",
+  "hitFrame": 0,
+  "keyFrame": 5,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "rock_debris": {
+  "file": "vfx/rock_debris.webp",
+  "nameKo": "돌 파편 먼지",
+  "nameEn": "Rock Debris & Dust",
+  "category": "utility",
+  "frames": 12,
+  "fps": 20,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "alpha+additive",
+  "hitFrame": 2,
+  "keyFrame": 5,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "portal_swirl": {
+  "file": "vfx/portal_swirl.webp",
+  "nameKo": "차원문 포탈 소용돌이",
+  "nameEn": "Dimensional Portal Swirl",
+  "category": "utility",
+  "frames": 12,
+  "fps": 18,
+  "loop": true,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 0,
+  "keyFrame": 6,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "smoke_cloud": {
+  "file": "vfx/smoke_cloud.webp",
+  "nameKo": "연기 구름",
+  "nameEn": "Smoke Cloud",
+  "category": "utility",
+  "frames": 12,
+  "fps": 16,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "alpha",
+  "hitFrame": 0,
+  "keyFrame": 5,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ },
+ "chest_sparkle": {
+  "file": "vfx/chest_sparkle.webp",
+  "nameKo": "보물상자 오픈 빛폭발",
+  "nameEn": "Treasure Chest Open Burst",
+  "category": "utility",
+  "frames": 12,
+  "fps": 20,
+  "loop": false,
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "blend": "additive",
+  "hitFrame": 2,
+  "keyFrame": 4,
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5,
+   "space": "normalized cell fraction, origin top-left"
+  }
+ }
+}

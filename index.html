@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>순위탑: Rank Spire — 이번 주 AI 순위표가 5분 액션 던전이 된다</title>
+  <meta name="description" content="GenRank.com 주간 AI 순위표를 게임 규칙으로 바꾼 웹 액션 로그라이트. 카테고리를 고르면 이번 주 AI 6곳이 부른 이름들이 5층 탑의 수호자가 됩니다. 출처: GenRank.com">
+  <meta name="theme-color" content="#0b0806">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://didvudrb-tech.github.io/rank-spire/">
+  <link rel="canonical" href="https://didvudrb-tech.github.io/rank-spire/">
+  <meta property="og:title" content="순위탑: Rank Spire">
+  <meta property="og:description" content="이번 주 AI가 고른 순위표가 5분 액션 던전이 됩니다. 오르고, 부수고, 왜 그 이름이 거기 있는지 근거를 되찾으세요. 출처: GenRank.com">
+  <meta property="og:image" content="https://didvudrb-tech.github.io/rank-spire/public/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b0806'/%3E%3Cpath d='M32 6 L50 20 V54 H14 V20 Z' fill='%231a120d' stroke='%23cba24b' stroke-width='3'/%3E%3Crect x='28' y='34' width='8' height='14' fill='%23b3242c'/%3E%3Ccircle cx='32' cy='24' r='4' fill='%23f3d98f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <!-- 타이틀 배경(탑 실루엣) -->
+  <canvas id="backdrop" aria-hidden="true"></canvas>
+  <!-- 전투 캔버스 -->
+  <canvas id="game-canvas" aria-label="순위탑 전투 화면"></canvas>
+
+  <!-- ================================================================ HUD -->
+  <div id="hud" class="hud hidden" aria-live="off">
+    <div class="hud-top">
+      <div class="hud-player">
+        <div class="portrait-frame"><img id="hud-portrait" alt="영웅 초상"></div>
+        <div class="vitals">
+          <div class="hud-hero"><strong id="hud-hero-name">기사</strong><span class="hud-hero-title" id="hud-hero-title"></span></div>
+          <div class="gauge gauge-hp" aria-label="체력"><div class="gauge-inner"><div class="gauge-fill" id="hp-fill"></div></div><span class="gauge-text" id="hp-text">130 / 130</span></div>
+          <div class="gauge gauge-mp" aria-label="마나"><div class="gauge-inner"><div class="gauge-fill" id="mp-fill"></div></div><span class="gauge-text" id="mp-text">100 / 100</span></div>
+        </div>
+      </div>
+
+      <div class="hud-floor">
+        <div class="floor-main"><span class="floor-no" id="hud-floor-no">1층</span><span class="dot">·</span><span id="hud-floor-rank">5위</span> <strong id="hud-floor-name">수호자</strong> <span class="tag" id="hud-move-tag">NEW</span></div>
+        <div class="floor-q" id="hud-floor-q">“층 질문”</div>
+        <div class="floor-meta"><span class="sample-mini" id="hud-sample">[샘플 데이터 · API 연결 전]</span><span class="sep">·</span><span id="hud-week">측정 주</span><span class="sep">·</span><a id="hud-source" href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">출처: GenRank.com</a><button class="mute-inline" id="hud-mute" type="button" aria-label="소리 켜기/끄기" title="소리 켜기/끄기"><img id="hud-mute-img" src="public/assets/ui/dark_fantasy/icons/icon_sound.png" alt=""></button></div>
+      </div>
+
+      <div class="hud-warden">
+        <div class="warden-head"><span class="warden-kicker" id="hud-warden-kicker">수호자</span><strong id="hud-warden-name">수호자</strong><span class="warden-pattern" id="hud-warden-pattern">패턴</span><span class="warden-phase hidden" id="hud-warden-phase">제 1 페이즈</span></div>
+        <div class="gauge gauge-warden"><div class="gauge-inner"><div class="gauge-fill" id="warden-hp-fill"></div></div><span class="gauge-text" id="warden-hp-text"></span></div>
+        <div class="warden-shield-row">
+          <div class="gauge gauge-shield"><div class="gauge-inner"><div class="gauge-fill" id="warden-shield-fill"></div></div></div>
+          <span class="weak-chip" id="hud-weak"><img id="hud-weak-icon" alt="" width="22" height="22"><span id="hud-weak-text">약점 룬</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="relic-bar" id="relic-bar" aria-label="획득한 유물"></div>
+      <div class="skill-bar" id="skill-bar">
+        <button class="skill-btn skill-fire" data-skill="fire" type="button" aria-label="파이어볼 (K)"><img src="public/assets/icons/fireball.png" alt=""><span class="skill-name">파이어볼</span><kbd>K</kbd><span class="skill-cost">18</span><span class="skill-cd"></span></button>
+        <button class="skill-btn skill-bolt" data-skill="bolt" type="button" aria-label="낙뢰 (L)"><img src="public/assets/icons/lightning.png" alt=""><span class="skill-name">낙뢰</span><kbd>L</kbd><span class="skill-cost">32</span><span class="skill-cd"></span></button>
+        <button class="skill-btn skill-holy" data-skill="holy" type="button" aria-label="성광 (I)"><img src="public/assets/icons/staremblem.png" alt=""><span class="skill-name">성광</span><kbd>I</kbd><span class="skill-cost">20</span><span class="skill-cd"></span></button>
+        <button class="skill-btn skill-slash" data-skill="slash" type="button" aria-label="검풍 (J)"><img src="public/assets/icons/sword.png" alt=""><span class="skill-name">검풍</span><kbd>J</kbd><span class="skill-cost">0</span><span class="skill-cd"></span></button>
+        <button class="skill-btn skill-dash" data-skill="dash" type="button" aria-label="대시 (Space)"><img src="public/assets/icons/wingboots.png" alt=""><span class="skill-name">대시</span><kbd>Space</kbd><span class="skill-cost">0</span><span class="skill-cd"></span></button>
+      </div>
+    </div>
+
+    <div class="phase-banner hidden" id="phase-banner" role="status">
+      <div class="pb-title" id="pb-title"></div>
+      <div class="pb-text" id="pb-text"></div>
+    </div>
+    <div class="joystick hidden" id="joystick" aria-hidden="true"><div class="joy-base"><div class="joy-knob" id="joy-knob"></div></div></div>
+  </div>
+
+  <!-- ================================================================ 타이틀 -->
+  <main id="screen-title" class="screen screen-title">
+    <header class="title-head">
+      <div class="title-kicker">웹 액션 로그라이트 · 1런 5분 · 세로 모바일 우선</div>
+      <div class="sample-chip" id="title-sample">[샘플 데이터 · API 연결 전]</div>
+      <h1 class="logo" aria-label="순위탑 Rank Spire">
+        <span class="logo-ko">순위탑</span>
+        <span class="logo-en">RANK SPIRE</span>
+      </h1>
+      <p class="tagline">이번 주 AI가 고른 순위표가 5분 액션 던전이 됩니다.</p>
+      <p class="subline">카테고리를 고르면 1위부터 다섯 번째 이름까지 탑의 수호자가 됩니다.<br>오르고, 부수고, 왜 그 이름이 거기 있는지 근거를 되찾으세요.</p>
+    </header>
+
+    <section class="cat-section" aria-labelledby="today-towers">
+      <div class="section-head">
+        <h2 id="today-towers">오늘의 탑 <span class="section-sub">— 카테고리를 고르면 탑이 세워집니다</span></h2>
+        <span class="week-badge" id="title-week">측정 주 불러오는 중</span>
+      </div>
+      <div class="cat-grid" id="cat-grid">
+        <!-- JS 가 스냅샷에서 3개 카드를 그립니다. 아래는 스크립트가 없을 때의 정적 안내 -->
+        <noscript><p>이 게임은 JavaScript가 필요합니다. 데이터 출처: GenRank.com</p></noscript>
+      </div>
+    </section>
+
+    <footer class="title-footer">
+      <div class="tf-line">
+        <a id="title-source" href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">출처: GenRank.com</a>
+        <span class="sep">·</span><span id="title-week-foot">측정 주</span>
+        <span class="sep">·</span><span>API v2 주간 스냅샷</span>
+      </div>
+      <p class="tf-note" id="title-disclaimer">GenRank 순위를 게임 규칙으로 변환한 자체 설계이며 GenRank.com의 결론이 아닙니다. AI 추천 순위는 품질·판매 순위가 아닙니다.</p>
+    </footer>
+  </main>
+
+  <!-- ================================================================ 탑 입구 -->
+  <section id="screen-entry" class="screen screen-entry hidden" aria-label="탑 입구">
+    <div class="entry-panel panel">
+      <div class="entry-head">
+        <div>
+          <div class="entry-kicker" id="entry-kicker">탑 입구</div>
+          <h2 id="entry-title">AI 검색 도구 — 순위탑</h2>
+          <div class="entry-meta"><span id="entry-week">측정 주</span><span class="sep">·</span><span id="entry-sample">[샘플 데이터 · API 연결 전]</span><span class="sep">·</span><a id="entry-source" href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">출처: GenRank.com</a></div>
+        </div>
+        <button class="btn btn-secondary btn-small" id="entry-back" type="button">← 다른 카테고리</button>
+      </div>
+      <div class="entry-body">
+        <div class="tower-slice" id="tower-slice" aria-label="탑 단면도: 층별 수호자"></div>
+        <div class="entry-side">
+          <div class="side-block">
+            <h3>영웅 선택</h3>
+            <div class="hero-pick" id="hero-pick"></div>
+          </div>
+          <div class="side-block how-to">
+            <h3>조작</h3>
+            <ul>
+              <li><kbd>WASD</kbd>·<kbd>방향키</kbd> 이동 · <kbd>Space</kbd> 대시(무적)</li>
+              <li><kbd>J</kbd>/클릭 검풍 · <kbd>K</kbd> 파이어볼 · <kbd>L</kbd> 낙뢰 · <kbd>I</kbd> 성광</li>
+              <li>수호자의 <strong>약점 룬</strong>과 같은 룬으로 때리면 실드가 빨리 깨집니다.</li>
+              <li>모바일: 왼쪽 스틱 + 오른쪽 버튼</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary btn-big" id="entry-start" type="button">탑 오르기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 데이터 스냅샷 팝업 -->
+  <section id="overlay-data" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="data-title">
+    <div class="modal panel panel-data">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker" id="data-kicker">1층 격파 · 데이터 스냅샷</div>
+          <h2 id="data-title">5위 브리프헌터</h2>
+        </div>
+        <div class="data-score"><span id="data-score">71.9</span><small>점</small></div>
+      </div>
+      <div class="data-grid">
+        <div class="data-block data-ai">
+          <h3>AI별 언급 <span class="h-note">4주 창 · 10번 중 몇 번 불렀나</span></h3>
+          <div id="data-ai-rows"></div>
+        </div>
+        <div class="data-block data-side">
+          <h3>주간 순위 추이 <span class="h-note">최근 5개 측정 주</span></h3>
+          <div id="data-history"></div>
+          <h3>이 층의 인용 출처 <span class="h-note">유물의 근거</span></h3>
+          <div id="data-citations"></div>
+        </div>
+      </div>
+      <div class="data-links" id="data-links"></div>
+      <div class="modal-foot">
+        <div class="modal-note" id="data-note"></div>
+        <button class="btn btn-primary" id="data-continue" type="button">유물 선택 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 유물 3택1 -->
+  <section id="overlay-relics" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="relic-title">
+    <div class="modal panel panel-relics">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker" id="relic-kicker">층 클리어 보상</div>
+          <h2 id="relic-title">인용 출처에서 유물을 고르세요</h2>
+        </div>
+        <div class="relic-count" id="relic-count">3택1</div>
+      </div>
+      <div class="relic-cards" id="relic-cards"></div>
+      <div class="modal-foot">
+        <div class="modal-note">유물 이름·등급은 그 카테고리 답변이 실제로 인용한 출처 도메인(citations)에서, 효과는 게임 자체 설계입니다.</div>
+        <div class="relic-keys"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 키로도 고를 수 있습니다</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 결과 -->
+  <section id="screen-result" class="screen screen-result hidden" aria-label="결과">
+    <div class="result-panel panel">
+      <div class="result-kicker" id="result-kicker">탑 정복</div>
+      <h2 id="result-title">탑을 정복했습니다</h2>
+      <p class="result-line" id="result-line"></p>
+      <div class="result-stats" id="result-stats"></div>
+      <div class="result-relics" id="result-relics"></div>
+      <div class="result-boss" id="result-boss"></div>
+      <div class="result-links" id="result-links"></div>
+      <div class="result-actions">
+        <button class="btn btn-primary btn-big" id="result-retry" type="button">다시 오르기</button>
+        <button class="btn btn-secondary" id="result-home" type="button">다른 카테고리</button>
+      </div>
+      <div class="result-foot"><span id="result-week"></span><span class="sep">·</span><a id="result-source" href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">출처: GenRank.com</a><span class="sep">·</span><span id="result-note"></span></div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <div id="loading" class="loading"><div class="loading-inner"><div class="loading-logo">순위탑</div><div class="loading-text" id="loading-text">탑을 세우는 중…</div><div class="loading-bar"><div id="loading-fill"></div></div></div></div>
+
+  <noscript>
+    <div style="padding:24px;color:#f2e6c8">순위탑: Rank Spire — 이번 주 AI가 고른 순위표가 5분 액션 던전이 됩니다. 이 게임은 JavaScript가 필요합니다. 데이터 출처: GenRank.com</div>
+  </noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

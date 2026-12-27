@@ -1,0 +1,92 @@
+{
+ "pack": "3D-Rendered Hero Sprite Pack #6 — FREE SAMPLE (Knight, Wuxia Swordsman, Heavenly Demon)",
+ "cell": 144,
+ "cols": 21,
+ "rowsPerDir": 2,
+ "dirOrder": [
+  "front",
+  "left",
+  "back",
+  "right"
+ ],
+ "framesPerDir": 42,
+ "anchor": {
+  "x": 72,
+  "y": 130
+ },
+ "normalizedScale": 0.78,
+ "note": "Subset repack: idle/run/attack/hit/death/cast x 4 directions. Per-motion camera zoom was undone around the feet anchor so every motion keeps one character scale.",
+ "motions": {
+  "idle": {
+   "start": 0,
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "srcStartColumn": 0
+  },
+  "run": {
+   "start": 6,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "srcStartColumn": 14
+  },
+  "attack": {
+   "start": 14,
+   "frames": 8,
+   "fps": 14,
+   "loop": false,
+   "srcStartColumn": 22
+  },
+  "hit": {
+   "start": 22,
+   "frames": 4,
+   "fps": 10,
+   "loop": false,
+   "srcStartColumn": 30
+  },
+  "death": {
+   "start": 26,
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "srcStartColumn": 48
+  },
+  "cast": {
+   "start": 34,
+   "frames": 8,
+   "fps": 9,
+   "loop": false,
+   "srcStartColumn": 56
+  }
+ },
+ "heroes": {
+  "knight": {
+   "file": "heroes/knight.webp",
+   "portrait": "heroes/portraits/knight.png",
+   "name": "Knight",
+   "nameKo": "기사",
+   "weaponKo": "장검",
+   "description": "Classic frontline knight in steel-blue plate and cape, longsword in hand.",
+   "source": "pack #6 free sample"
+  },
+  "wuxia": {
+   "file": "heroes/wuxia.webp",
+   "portrait": "heroes/portraits/wuxia.png",
+   "name": "Wuxia Swordsman",
+   "nameKo": "협객",
+   "weaponKo": "장검",
+   "description": "White-and-teal robe swordsman with a topknot and a longsword.",
+   "source": "pack #6 free sample"
+  },
+  "cheonma": {
+   "file": "heroes/cheonma.webp",
+   "portrait": "heroes/portraits/cheonma.png",
+   "name": "Heavenly Demon",
+   "nameKo": "천마",
+   "weaponKo": "청룡언월도",
+   "description": "Violet-robed warlord with demon wings, a violet aura and a guandao.",
+   "source": "pack #6 free sample"
+  }
+ }
+}

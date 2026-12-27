@@ -1,0 +1,63 @@
+==============================================================================
+ 2D RPG COMBAT & MAGIC VFX PACK #11 - LICENSE (v1.0)
+==============================================================================
+
+FREE SAMPLE EDITION
+
+This license applies to every sprite, sheet, JSON file, preview and document in this package
+(the "Assets"). By downloading, copying or using the Assets you agree to the terms below.
+
+1. GRANT OF LICENSE
+   You are granted a non-exclusive, worldwide, perpetual, royalty-free license to use, modify,
+   recolour and incorporate the Assets into unlimited personal and commercial projects, including:
+   - video games, apps, VR/AR experiences and interactive media (free or paid)
+   - videos, streams, thumbnails and promotional material
+   - tabletop / RPG tools, mods, prototypes and educational projects
+   - client work and commissioned projects
+
+2. MODIFICATION
+   You may edit, recolour, crop, rescale, layer and animate the Assets. Modified versions remain
+   subject to this license when distributed as standalone image or animation files (see section 3).
+
+3. RESTRICTIONS
+   You may NOT:
+   a) resell, redistribute, sublicense, share, give away or publish the Assets or modified versions
+      as standalone files, sprite packs, VFX packs, template packs, freebies or on marketplaces /
+      asset stores;
+   b) upload the Assets to open-source repositories, file-sharing sites, public cloud drives or
+      AI training datasets;
+   c) claim authorship or copyright of the original Assets;
+   d) use the Assets in a product whose primary purpose is distributing image, sprite or VFX files.
+
+4. ATTRIBUTION
+   No attribution is required. Credit (for example "VFX by 2D RPG Combat & Magic VFX Pack #11")
+   is appreciated but optional.
+
+5. OWNERSHIP & PROVENANCE
+   The Assets are original procedural works created from scratch with a custom Python renderer
+   (numpy + Pillow). They contain no game-ripped, third-party, copyrighted or generative-AI source
+   material. All rights not expressly granted in this license are reserved by the author.
+
+6. TERMINATION
+   This license terminates automatically if you breach any term above. On termination you must stop
+   distributing the Assets and delete all copies.
+
+7. NO WARRANTY
+   The Assets are provided "as is", without warranty of any kind, express or implied. The author is
+   not liable for any claim, damage or loss arising from the use of the Assets.
+
+8. ONE LICENSE HOLDER
+   This license is granted to one license holder (the purchaser / downloader) and may not be
+   transferred or resold.
+
+==============================================================================
+한국어 요약 (LICENSE SUMMARY)
+==============================================================================
+- 허용: 개인·상업 프로젝트(게임, 앱, 영상, 방송, 모드, 외주 작업 등)에서 무제한 사용, 수정·변색·편집 가능.
+  출처 표시는 필수가 아닙니다(권장).
+- 금지: 에셋 파일(또는 수정본) 자체를 단독으로 재판매·재배포·공유하거나 에셋 스토어·무료 배포 사이트·
+  공개 저장소·AI 학습 데이터셋에 올리는 행위, 원본 제작자 사칭.
+- 원본 제작물: numpy·Pillow 기반 절차적 렌더링 100% 순수 창작물이며 외부 게임 리소스·타사 에셋·
+  생성형 AI 이미지를 포함하지 않습니다.
+- 보증 없음(AS-IS). 약관 위반 시 라이선스가 자동 종료됩니다.
+- 라이선스는 구매자(다운로드 사용자) 1인에게 부여되며 양도·재판매할 수 없습니다.

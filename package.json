@@ -1,0 +1,13 @@
+{
+  "name": "rank-spire",
+  "version": "0.1.0",
+  "private": true,
+  "description": "순위탑: Rank Spire — 이번 주 AI 순위표가 5분 액션 던전이 되는 웹 로그라이트 프로토타입 (GenRank API v2)",
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "fetch:snapshot": "node scripts/fetch_genrank.mjs",
+    "fetch:dry-run": "node scripts/fetch_genrank.mjs --dry-run"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,5911 @@
+{
+ "snapshotVersion": "1.0.0",
+ "kind": "genrank-snapshot",
+ "sample": true,
+ "sampleLabel": "[샘플 데이터 · API 연결 전]",
+ "sampleNote": "이 파일은 개발용 샘플입니다. 표시된 이름·순위·점수·멘션·인용 도메인은 실제 GenRank.com 데이터가 아니며(.example 도메인), scripts/fetch_genrank.mjs 가 API 키로 실데이터를 받아 같은 형식으로 덮어씁니다.",
+ "source": {
+  "name": "GenRank.com",
+  "attribution": "출처: GenRank.com",
+  "apiBase": "https://www.genrank.com/api/v2",
+  "language": "ko",
+  "siteBase": "https://www.genrank.com/ko-kr",
+  "licenseNote": "GenRank.com Data는 출처 표기(출처: GenRank.com) 조건으로 자체 제품에 사용할 수 있습니다. 이 게임의 규칙 변환은 서비스 자체 설계이며 GenRank.com의 결론이 아닙니다."
+ },
+ "generatedAt": "2026-12-27T13:10:00.000Z",
+ "week_start": "2026-12-27",
+ "previous_week": "2026-12-20",
+ "methodology_version": "7.0",
+ "featured": [
+  "ai-search-tools",
+  "domestic-travel",
+  "indie-game-engines"
+ ],
+ "runs": {
+  "meta": {
+   "generated_at": "2026-12-27T13:10:00.000Z",
+   "language": "ko",
+   "sample": true
+  },
+  "runs": [
+   {
+    "id": "run_2026-12-27",
+    "week_start": "2026-12-27",
+    "scope": "national",
+    "language": "ko",
+    "trigger_type": "weekly",
+    "status": "completed",
+    "questions_total": 6551,
+    "questions_completed": 6551,
+    "started_at": "2026-12-27T00:05:00.000Z",
+    "completed_at": "2026-12-27T01:42:00.000Z",
+    "routes": {
+     "batch": 4200,
+     "direct": 2351,
+     "openrouter": 0
+    }
+   },
+   {
+    "id": "run_2026-12-20",
+    "week_start": "2026-12-20",
+    "scope": "national",
+    "language": "ko",
+    "trigger_type": "weekly",
+    "status": "completed",
+    "questions_total": 6551,
+    "questions_completed": 6551,
+    "started_at": "2026-12-20T00:05:00.000Z",
+    "completed_at": "2026-12-20T01:42:00.000Z",
+    "routes": {
+     "batch": 4200,
+     "direct": 2351,
+     "openrouter": 0
+    }
+   },
+   {
+    "id": "run_2026-12-13",
+    "week_start": "2026-12-13",
+    "scope": "national",
+    "language": "ko",
+    "trigger_type": "weekly",
+    "status": "completed",
+    "questions_total": 6551,
+    "questions_completed": 6551,
+    "started_at": "2026-12-13T00:05:00.000Z",
+    "completed_at": "2026-12-13T01:42:00.000Z",
+    "routes": {
+     "batch": 4200,
+     "direct": 2351,
+     "openrouter": 0
+    }
+   },
+   {
+    "id": "run_2026-12-06",
+    "week_start": "2026-12-06",
+    "scope": "national",
+    "language": "ko",
+    "trigger_type": "weekly",
+    "status": "completed",
+    "questions_total": 6551,
+    "questions_completed": 6551,
+    "started_at": "2026-12-06T00:05:00.000Z",
+    "completed_at": "2026-12-06T01:42:00.000Z",
+    "routes": {
+     "batch": 4200,
+     "direct": 2351,
+     "openrouter": 0
+    }
+   },
+   {
+    "id": "run_2026-11-29",
+    "week_start": "2026-11-29",
+    "scope": "national",
+    "language": "ko",
+    "trigger_type": "weekly",
+    "status": "completed",
+    "questions_total": 6551,
+    "questions_completed": 6551,
+    "started_at": "2026-11-29T00:05:00.000Z",
+    "completed_at": "2026-11-29T01:42:00.000Z",
+    "routes": {
+     "batch": 4200,
+     "direct": 2351,
+     "openrouter": 0
+    }
+   }
+  ]
+ },
+ "models": {
+  "meta": {
+   "generated_at": "2026-12-27T13:10:00.000Z",
+   "language": "ko",
+   "methodology_version": "7.0",
+   "sample": true
+  },
+  "models": [
+   {
+    "model_id": "openai/chatgpt",
+    "name": "ChatGPT",
+    "provider": "OpenAI",
+    "weight": 0.28,
+    "effective_from": "2026-12-06",
+    "web_search": true,
+    "collection": "api"
+   },
+   {
+    "model_id": "anthropic/claude",
+    "name": "Claude",
+    "provider": "Anthropic",
+    "weight": 0.22,
+    "effective_from": "2026-12-06",
+    "web_search": true,
+    "collection": "api"
+   },
+   {
+    "model_id": "google/gemini",
+    "name": "Gemini",
+    "provider": "Google",
+    "weight": 0.2,
+    "effective_from": "2026-12-06",
+    "web_search": true,
+    "collection": "serp"
+   },
+   {
+    "model_id": "naver/ai-briefing",
+    "name": "네이버 AI 브리핑",
+    "provider": "NAVER",
+    "weight": 0.12,
+    "effective_from": "2026-12-06",
+    "web_search": true,
+    "collection": "serp"
+   },
+   {
+    "model_id": "naver/ai-tab",
+    "name": "네이버 AI탭",
+    "provider": "NAVER",
+    "weight": 0.08,
+    "effective_from": "2026-12-06",
+    "web_search": true,
+    "collection": "serp"
+   },
+   {
+    "model_id": "google/ai-overviews",
+    "name": "구글 AI 개요",
+    "provider": "Google",
+    "weight": 0.1,
+    "effective_from": "2026-12-06",
+    "web_search": true,
+    "collection": "serp"
+   }
+  ],
+  "retired": []
+ },
+ "categories": {
+  "ai-search-tools": {
+   "summary": {
+    "key": "ai-search-tools",
+    "name_ko": "AI 검색 도구",
+    "name_en": "AI Search Tools",
+    "name_ja": null,
+    "level": 2,
+    "geo_mode": "country",
+    "parent_key": "root",
+    "questions": 5,
+    "regional_questions": 0,
+    "brands": 47,
+    "leaders": [
+     {
+      "id": "4b81828b-08a6-f83d-99d5-8019d4889aa1",
+      "slug": "lumen-search",
+      "name": "루멘서치",
+      "score": 92.4
+     },
+     {
+      "id": "63ff05a5-8d85-1ccd-21c1-0b663da931fd",
+      "slug": "ara-search",
+      "name": "아라서치",
+      "score": 88.1
+     },
+     {
+      "id": "5a15362d-f0f9-811a-ad55-b4fe2cd1122a",
+      "slug": "pinpoint-ai",
+      "name": "핀포인트AI",
+      "score": 81.7
+     }
+    ],
+    "match": {
+     "kind": "exact",
+     "score": 1.0
+    }
+   },
+   "detail": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "ai-search-tools",
+     "name_ko": "AI 검색 도구",
+     "name_en": "AI Search Tools",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country",
+     "parent_key": "root",
+     "questions": 5,
+     "regional_questions": 0,
+     "brands": 47,
+     "leaders": [
+      {
+       "id": "4b81828b-08a6-f83d-99d5-8019d4889aa1",
+       "slug": "lumen-search",
+       "name": "루멘서치",
+       "score": 92.4
+      },
+      {
+       "id": "63ff05a5-8d85-1ccd-21c1-0b663da931fd",
+       "slug": "ara-search",
+       "name": "아라서치",
+       "score": 88.1
+      },
+      {
+       "id": "5a15362d-f0f9-811a-ad55-b4fe2cd1122a",
+       "slug": "pinpoint-ai",
+       "name": "핀포인트AI",
+       "score": 81.7
+      }
+     ],
+     "match": {
+      "kind": "exact",
+      "score": 1.0
+     }
+    },
+    "ancestors": [
+     {
+      "key": "root",
+      "name_ko": "전체",
+      "name_en": "All",
+      "name_ja": null,
+      "level": 1,
+      "geo_mode": "country"
+     }
+    ],
+    "children": [],
+    "rollup": {
+     "weeks_measured": 4,
+     "latest_week": "2026-12-27",
+     "methodology_version": "7.0"
+    }
+   },
+   "rankings": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "ai-search-tools",
+     "name_ko": "AI 검색 도구",
+     "name_en": "AI Search Tools",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country"
+    },
+    "week_start": "2026-12-27",
+    "previous_week": "2026-12-20",
+    "methodology_version": "7.0",
+    "total": 47,
+    "offset": 0,
+    "rankings": [
+     {
+      "id": "4b81828b-08a6-f83d-99d5-8019d4889aa1",
+      "slug": "lumen-search",
+      "name": "루멘서치",
+      "rank": 1,
+      "score": 92.4,
+      "previous_rank": 2
+     },
+     {
+      "id": "63ff05a5-8d85-1ccd-21c1-0b663da931fd",
+      "slug": "ara-search",
+      "name": "아라서치",
+      "rank": 2,
+      "score": 88.1,
+      "previous_rank": 1
+     },
+     {
+      "id": "5a15362d-f0f9-811a-ad55-b4fe2cd1122a",
+      "slug": "pinpoint-ai",
+      "name": "핀포인트AI",
+      "rank": 3,
+      "score": 81.7,
+      "previous_rank": 5
+     },
+     {
+      "id": "716d58f3-53a1-abee-543d-6b68a8fe21d3",
+      "slug": "sora-question",
+      "name": "소라질문",
+      "rank": 4,
+      "score": 76.3,
+      "previous_rank": 4
+     },
+     {
+      "id": "077a116b-052c-8fb5-d16e-76492dd73f3a",
+      "slug": "brief-hunter",
+      "name": "브리프헌터",
+      "rank": 5,
+      "score": 71.9,
+      "previous_rank": null
+     },
+     {
+      "id": "c3903f8e-4c49-93ec-68ff-60e26d250b03",
+      "slug": "onsaemiro-ai",
+      "name": "온새미로AI",
+      "rank": 6,
+      "score": 66.5,
+      "previous_rank": 3
+     },
+     {
+      "id": "0af9359f-2648-14d2-74cd-2584192ea6b2",
+      "slug": "deep-reading",
+      "name": "딥리딩",
+      "rank": 7,
+      "score": 61.2,
+      "previous_rank": 7
+     },
+     {
+      "id": "7fc7d66f-3597-f19a-ff15-393412c2726f",
+      "slug": "question-hunter",
+      "name": "퀘스천헌터",
+      "rank": 8,
+      "score": 55.8,
+      "previous_rank": 6
+     }
+    ]
+   },
+   "matrix": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "ai-search-tools",
+     "name_ko": "AI 검색 도구",
+     "name_en": "AI Search Tools",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country"
+    },
+    "window": {
+     "from_week": "2026-11-29",
+     "to_week": "2026-12-27"
+    },
+    "surfaces": [
+     {
+      "model_id": "openai/chatgpt",
+      "name": "ChatGPT",
+      "role": "scored",
+      "weight": 0.28
+     },
+     {
+      "model_id": "anthropic/claude",
+      "name": "Claude",
+      "role": "scored",
+      "weight": 0.22
+     },
+     {
+      "model_id": "google/gemini",
+      "name": "Gemini",
+      "role": "scored",
+      "weight": 0.2
+     },
+     {
+      "model_id": "naver/ai-briefing",
+      "name": "네이버 AI 브리핑",
+      "role": "scored",
+      "weight": 0.12
+     },
+     {
+      "model_id": "naver/ai-tab",
+      "name": "네이버 AI탭",
+      "role": "scored",
+      "weight": 0.08
+     },
+     {
+      "model_id": "google/ai-overviews",
+      "name": "구글 AI 개요",
+      "role": "scored",
+      "weight": 0.1
+     }
+    ],
+    "rows": [
+     {
+      "id": "4b81828b-08a6-f83d-99d5-8019d4889aa1",
+      "slug": "lumen-search",
+      "name": "루멘서치",
+      "rank": 1,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 14
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 12
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 5
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 7
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 9
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 19
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 66
+      }
+     },
+     {
+      "id": "63ff05a5-8d85-1ccd-21c1-0b663da931fd",
+      "slug": "ara-search",
+      "name": "아라서치",
+      "rank": 2,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 15
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 10
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 9
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 6
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 5
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 15
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 60
+      }
+     },
+     {
+      "id": "5a15362d-f0f9-811a-ad55-b4fe2cd1122a",
+      "slug": "pinpoint-ai",
+      "name": "핀포인트AI",
+      "rank": 3,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 11
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 7
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 11
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 4
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 8
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 12
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 53
+      }
+     },
+     {
+      "id": "716d58f3-53a1-abee-543d-6b68a8fe21d3",
+      "slug": "sora-question",
+      "name": "소라질문",
+      "rank": 4,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 9
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 8
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 6
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 5
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 4
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 16
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 48
+      }
+     },
+     {
+      "id": "077a116b-052c-8fb5-d16e-76492dd73f3a",
+      "slug": "brief-hunter",
+      "name": "브리프헌터",
+      "rank": 5,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 8
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 8
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 8
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 10
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 7
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 12
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 53
+      }
+     },
+     {
+      "id": "c3903f8e-4c49-93ec-68ff-60e26d250b03",
+      "slug": "onsaemiro-ai",
+      "name": "온새미로AI",
+      "rank": 6,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 6
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 9
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 5
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 4
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 9
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 9
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 42
+      }
+     },
+     {
+      "id": "0af9359f-2648-14d2-74cd-2584192ea6b2",
+      "slug": "deep-reading",
+      "name": "딥리딩",
+      "rank": 7,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 9
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 4
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 7
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 2
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 3
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 7
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 32
+      }
+     },
+     {
+      "id": "7fc7d66f-3597-f19a-ff15-393412c2726f",
+      "slug": "question-hunter",
+      "name": "퀘스천헌터",
+      "rank": 8,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 5
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 6
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 4
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 5
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 6
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 8
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 34
+      }
+     }
+    ]
+   },
+   "citations": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "ai-search-tools",
+     "name_ko": "AI 검색 도구",
+     "name_en": "AI Search Tools",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country"
+    },
+    "week_start": "2026-12-27",
+    "weeks": [
+     "2026-12-27",
+     "2026-12-20",
+     "2026-12-13",
+     "2026-12-06",
+     "2026-11-29"
+    ],
+    "answers": [
+     {
+      "model_id": "openai/chatgpt",
+      "asked": 24,
+      "answers": 23,
+      "cited_answers": 20
+     },
+     {
+      "model_id": "anthropic/claude",
+      "asked": 22,
+      "answers": 21,
+      "cited_answers": 18
+     },
+     {
+      "model_id": "google/gemini",
+      "asked": 20,
+      "answers": 19,
+      "cited_answers": 16
+     },
+     {
+      "model_id": "naver/ai-briefing",
+      "asked": 18,
+      "answers": 17,
+      "cited_answers": 14
+     },
+     {
+      "model_id": "naver/ai-tab",
+      "asked": 16,
+      "answers": 15,
+      "cited_answers": 12
+     },
+     {
+      "model_id": "google/ai-overviews",
+      "asked": 26,
+      "answers": 25,
+      "cited_answers": 22
+     }
+    ],
+    "types": [
+     {
+      "type": "reference",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 1,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 1,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 1,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 2,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 2,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 2,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "media",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 1,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 1,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 1,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "directory",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 0,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 0,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 0,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "community",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 0,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 0,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 0,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 0,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "shopping",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 0,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 0,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 0,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 0,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 0,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 0,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "social",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 0,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 0,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 0,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 0,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 0,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 0,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "public",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 0,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 0,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 0,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 0,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 0,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 0,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     }
+    ],
+    "domains": [
+     {
+      "domain": "searchnote.example",
+      "type": "reference",
+      "responses": 34,
+      "questions": 21,
+      "models": 6,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 10,
+        "questions": 6,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 7,
+        "questions": 5,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 6,
+        "questions": 4,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 3,
+        "questions": 2,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 3,
+        "questions": 2,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 4,
+        "questions": 3,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://searchnote.example/guide/ai-search-compare",
+        "title": "AI 검색 도구 비교 가이드",
+        "responses": 18
+       },
+       {
+        "url": "https://searchnote.example/guide/citations",
+        "title": "AI 답변의 출처 읽는 법",
+        "responses": 9
+       }
+      ]
+     },
+     {
+      "domain": "techdaily.example",
+      "type": "media",
+      "responses": 29,
+      "questions": 18,
+      "models": 6,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 9,
+        "questions": 5,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 6,
+        "questions": 4,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 5,
+        "questions": 3,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 3,
+        "questions": 2,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 2,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 3,
+        "questions": 2,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://techdaily.example/articles/ai-search-2027",
+        "title": "2027년 AI 검색 도구 지형",
+        "responses": 14
+       },
+       {
+        "url": "https://techdaily.example/articles/search-review",
+        "title": "AI 검색 도구 한 달 써 본 기록",
+        "responses": 7
+       }
+      ]
+     },
+     {
+      "domain": "toolwiki.example",
+      "type": "reference",
+      "responses": 26,
+      "questions": 17,
+      "models": 6,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 8,
+        "questions": 5,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 6,
+        "questions": 4,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 5,
+        "questions": 3,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 3,
+        "questions": 2,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 2,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 3,
+        "questions": 2,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://toolwiki.example/ai-search",
+        "title": "AI 검색 도구 목록",
+        "responses": 11
+       }
+      ]
+     },
+     {
+      "domain": "aitools.example",
+      "type": "directory",
+      "responses": 21,
+      "questions": 13,
+      "models": 5,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 6,
+        "questions": 4,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 5,
+        "questions": 3,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 4,
+        "questions": 2,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 2,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 2,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 3,
+        "questions": 2,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://aitools.example/category/search",
+        "title": "AI 검색 도구 디렉터리",
+        "responses": 10
+       }
+      ]
+     },
+     {
+      "domain": "askdev.example",
+      "type": "community",
+      "responses": 18,
+      "questions": 12,
+      "models": 5,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 5,
+        "questions": 4,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 4,
+        "questions": 3,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 3,
+        "questions": 2,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 2,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 2,
+        "questions": 1,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://askdev.example/q/ai-search-citations",
+        "title": "출처가 잘 붙는 AI 검색 뭐 쓰세요?",
+        "responses": 8
+       }
+      ]
+     },
+     {
+      "domain": "reviewpick.example",
+      "type": "shopping",
+      "responses": 14,
+      "questions": 9,
+      "models": 4,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 4,
+        "questions": 3,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 3,
+        "questions": 2,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 3,
+        "questions": 2,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 2,
+        "questions": 1,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://reviewpick.example/ai-search-plans",
+        "title": "AI 검색 도구 요금 비교",
+        "responses": 6
+       }
+      ]
+     },
+     {
+      "domain": "kstartup.example",
+      "type": "media",
+      "responses": 11,
+      "questions": 8,
+      "models": 4,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 3,
+        "questions": 2,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 2,
+        "questions": 2,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 2,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://kstartup.example/news/ai-search-tools",
+        "title": "국내 AI 검색 스타트업 동향",
+        "responses": 5
+       }
+      ]
+     },
+     {
+      "domain": "bloghub.example",
+      "type": "social",
+      "responses": 9,
+      "questions": 7,
+      "models": 4,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 3,
+        "questions": 2,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 2,
+        "questions": 2,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 2,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://bloghub.example/t/ai-search-tips",
+        "title": "AI 검색 활용 팁 모음",
+        "responses": 4
+       }
+      ]
+     },
+     {
+      "domain": "openstats.example",
+      "type": "public",
+      "responses": 8,
+      "questions": 5,
+      "models": 3,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 2,
+        "questions": 2,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 2,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 1,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://openstats.example/reports/search-usage",
+        "title": "검색 도구 이용 통계",
+        "responses": 3
+       }
+      ]
+     }
+    ]
+   },
+   "history": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "ai-search-tools",
+     "name_ko": "AI 검색 도구",
+     "name_en": "AI Search Tools",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country"
+    },
+    "weeks": [
+     {
+      "week_start": "2026-11-29",
+      "methodology_version": "7.0"
+     },
+     {
+      "week_start": "2026-12-06",
+      "methodology_version": "7.0"
+     },
+     {
+      "week_start": "2026-12-13",
+      "methodology_version": "7.0"
+     },
+     {
+      "week_start": "2026-12-20",
+      "methodology_version": "7.0"
+     },
+     {
+      "week_start": "2026-12-27",
+      "methodology_version": "7.0"
+     }
+    ],
+    "entities": [
+     {
+      "id": "4b81828b-08a6-f83d-99d5-8019d4889aa1",
+      "slug": "lumen-search",
+      "name": "루멘서치",
+      "current_rank": 1
+     },
+     {
+      "id": "63ff05a5-8d85-1ccd-21c1-0b663da931fd",
+      "slug": "ara-search",
+      "name": "아라서치",
+      "current_rank": 2
+     },
+     {
+      "id": "5a15362d-f0f9-811a-ad55-b4fe2cd1122a",
+      "slug": "pinpoint-ai",
+      "name": "핀포인트AI",
+      "current_rank": 3
+     },
+     {
+      "id": "716d58f3-53a1-abee-543d-6b68a8fe21d3",
+      "slug": "sora-question",
+      "name": "소라질문",
+      "current_rank": 4
+     },
+     {
+      "id": "077a116b-052c-8fb5-d16e-76492dd73f3a",
+      "slug": "brief-hunter",
+      "name": "브리프헌터",
+      "current_rank": 5
+     },
+     {
+      "id": "c3903f8e-4c49-93ec-68ff-60e26d250b03",
+      "slug": "onsaemiro-ai",
+      "name": "온새미로AI",
+      "current_rank": 6
+     },
+     {
+      "id": "0af9359f-2648-14d2-74cd-2584192ea6b2",
+      "slug": "deep-reading",
+      "name": "딥리딩",
+      "current_rank": 7
+     },
+     {
+      "id": "7fc7d66f-3597-f19a-ff15-393412c2726f",
+      "slug": "question-hunter",
+      "name": "퀘스천헌터",
+      "current_rank": 8
+     }
+    ],
+    "points": [
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "4b81828b-08a6-f83d-99d5-8019d4889aa1",
+      "rank": 3,
+      "score": 84.1
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "4b81828b-08a6-f83d-99d5-8019d4889aa1",
+      "rank": 2,
+      "score": 86.7
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "4b81828b-08a6-f83d-99d5-8019d4889aa1",
+      "rank": 2,
+      "score": 88.9
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "4b81828b-08a6-f83d-99d5-8019d4889aa1",
+      "rank": 2,
+      "score": 90.0
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "4b81828b-08a6-f83d-99d5-8019d4889aa1",
+      "rank": 1,
+      "score": 92.4
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "63ff05a5-8d85-1ccd-21c1-0b663da931fd",
+      "rank": 1,
+      "score": 91.8
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "63ff05a5-8d85-1ccd-21c1-0b663da931fd",
+      "rank": 1,
+      "score": 91.0
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "63ff05a5-8d85-1ccd-21c1-0b663da931fd",
+      "rank": 1,
+      "score": 90.2
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "63ff05a5-8d85-1ccd-21c1-0b663da931fd",
+      "rank": 1,
+      "score": 89.6
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "63ff05a5-8d85-1ccd-21c1-0b663da931fd",
+      "rank": 2,
+      "score": 88.1
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "5a15362d-f0f9-811a-ad55-b4fe2cd1122a",
+      "rank": 7,
+      "score": 70.2
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "5a15362d-f0f9-811a-ad55-b4fe2cd1122a",
+      "rank": 6,
+      "score": 72.5
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "5a15362d-f0f9-811a-ad55-b4fe2cd1122a",
+      "rank": 6,
+      "score": 75.0
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "5a15362d-f0f9-811a-ad55-b4fe2cd1122a",
+      "rank": 5,
+      "score": 77.4
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "5a15362d-f0f9-811a-ad55-b4fe2cd1122a",
+      "rank": 3,
+      "score": 81.7
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "716d58f3-53a1-abee-543d-6b68a8fe21d3",
+      "rank": 4,
+      "score": 77.0
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "716d58f3-53a1-abee-543d-6b68a8fe21d3",
+      "rank": 5,
+      "score": 75.5
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "716d58f3-53a1-abee-543d-6b68a8fe21d3",
+      "rank": 5,
+      "score": 75.9
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "716d58f3-53a1-abee-543d-6b68a8fe21d3",
+      "rank": 4,
+      "score": 76.8
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "716d58f3-53a1-abee-543d-6b68a8fe21d3",
+      "rank": 4,
+      "score": 76.3
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "077a116b-052c-8fb5-d16e-76492dd73f3a",
+      "rank": 5,
+      "score": 71.9
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "c3903f8e-4c49-93ec-68ff-60e26d250b03",
+      "rank": 5,
+      "score": 74.5
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "c3903f8e-4c49-93ec-68ff-60e26d250b03",
+      "rank": 4,
+      "score": 78.2
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "c3903f8e-4c49-93ec-68ff-60e26d250b03",
+      "rank": 3,
+      "score": 80.9
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "c3903f8e-4c49-93ec-68ff-60e26d250b03",
+      "rank": 3,
+      "score": 79.1
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "c3903f8e-4c49-93ec-68ff-60e26d250b03",
+      "rank": 6,
+      "score": 66.5
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "0af9359f-2648-14d2-74cd-2584192ea6b2",
+      "rank": 6,
+      "score": 71.0
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "0af9359f-2648-14d2-74cd-2584192ea6b2",
+      "rank": 7,
+      "score": 66.8
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "0af9359f-2648-14d2-74cd-2584192ea6b2",
+      "rank": 7,
+      "score": 64.1
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "0af9359f-2648-14d2-74cd-2584192ea6b2",
+      "rank": 7,
+      "score": 62.0
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "0af9359f-2648-14d2-74cd-2584192ea6b2",
+      "rank": 7,
+      "score": 61.2
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "7fc7d66f-3597-f19a-ff15-393412c2726f",
+      "rank": 8,
+      "score": 61.0
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "7fc7d66f-3597-f19a-ff15-393412c2726f",
+      "rank": 8,
+      "score": 61.2
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "7fc7d66f-3597-f19a-ff15-393412c2726f",
+      "rank": 9,
+      "score": 58.0
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "7fc7d66f-3597-f19a-ff15-393412c2726f",
+      "rank": 6,
+      "score": 60.4
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "7fc7d66f-3597-f19a-ff15-393412c2726f",
+      "rank": 8,
+      "score": 55.8
+     }
+    ]
+   },
+   "questions": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "ai-search-tools",
+     "name_ko": "AI 검색 도구",
+     "name_en": "AI Search Tools",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country",
+     "priority": "high",
+     "t": "1"
+    },
+    "questions": [
+     {
+      "id": "3e591893-3abd-418b-6e63-a31190b40af0",
+      "slug": "ai-search-tools-free",
+      "text": "무료로 쓸 수 있는 AI 검색 도구는?",
+      "intent": "best",
+      "topic": "AI 검색 도구",
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+       "score": 91.2,
+       "search_component": 54.7,
+       "estimate_component": 36.5,
+       "basis": "combined",
+       "computed_at": "2026-12-27T13:10:00.000Z"
+      },
+      "signals": {
+       "naver_pc": 520,
+       "naver_mobile": 1040,
+       "google": 260,
+       "fetched_at": "2026-12-27T13:10:00.000Z"
+      },
+      "estimates": [],
+      "first_measured_week": "2026-11-29",
+      "weeks_measured": 5,
+      "gate": {
+       "published": true,
+       "entities": 6,
+       "models_agreeing": 4,
+       "weeks": 2
+      }
+     },
+     {
+      "id": "3fce514d-80e6-1e01-7583-3d9c7a67705f",
+      "slug": "ai-search-tools-citations",
+      "text": "출처를 함께 보여 주는 AI 검색 도구는?",
+      "intent": "compare",
+      "topic": "AI 검색 도구",
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+       "score": 84.6,
+       "search_component": 50.8,
+       "estimate_component": 33.8,
+       "basis": "combined",
+       "computed_at": "2026-12-27T13:10:00.000Z"
+      },
+      "signals": {
+       "naver_pc": 410,
+       "naver_mobile": 820,
+       "google": 205,
+       "fetched_at": "2026-12-27T13:10:00.000Z"
+      },
+      "estimates": [],
+      "first_measured_week": "2026-11-29",
+      "weeks_measured": 5,
+      "gate": {
+       "published": true,
+       "entities": 6,
+       "models_agreeing": 4,
+       "weeks": 2
+      }
+     },
+     {
+      "id": "46db0ad8-e056-5130-fe51-8bfa112897a6",
+      "slug": "ai-search-tools-korean",
+      "text": "한국어 자료를 잘 찾는 AI 검색 도구는?",
+      "intent": "best",
+      "topic": "AI 검색 도구",
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+       "score": 79.8,
+       "search_component": 47.9,
+       "estimate_component": 31.9,
+       "basis": "combined",
+       "computed_at": "2026-12-27T13:10:00.000Z"
+      },
+      "signals": {
+       "naver_pc": 360,
+       "naver_mobile": 720,
+       "google": 180,
+       "fetched_at": "2026-12-27T13:10:00.000Z"
+      },
+      "estimates": [],
+      "first_measured_week": "2026-11-29",
+      "weeks_measured": 5,
+      "gate": {
+       "published": true,
+       "entities": 6,
+       "models_agreeing": 4,
+       "weeks": 2
+      }
+     },
+     {
+      "id": "1637aabd-334f-6b6c-8020-6877afbdeb06",
+      "slug": "ai-search-tools-research",
+      "text": "리서치·자료 조사에 쓰기 좋은 AI 검색 도구는?",
+      "intent": "choose",
+      "topic": "AI 검색 도구",
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+       "score": 73.1,
+       "search_component": 43.9,
+       "estimate_component": 29.2,
+       "basis": "combined",
+       "computed_at": "2026-12-27T13:10:00.000Z"
+      },
+      "signals": {
+       "naver_pc": 290,
+       "naver_mobile": 580,
+       "google": 145,
+       "fetched_at": "2026-12-27T13:10:00.000Z"
+      },
+      "estimates": [],
+      "first_measured_week": "2026-11-29",
+      "weeks_measured": 5,
+      "gate": {
+       "published": true,
+       "entities": 6,
+       "models_agreeing": 4,
+       "weeks": 2
+      }
+     },
+     {
+      "id": "e43946fc-5c2b-3874-c813-f7e025517fe9",
+      "slug": "ai-search-tools-mobile",
+      "text": "스마트폰에서 쓰기 편한 AI 검색 도구는?",
+      "intent": "choose",
+      "topic": "AI 검색 도구",
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+       "score": 66.4,
+       "search_component": 39.8,
+       "estimate_component": 26.6,
+       "basis": "combined",
+       "computed_at": "2026-12-27T13:10:00.000Z"
+      },
+      "signals": {
+       "naver_pc": 240,
+       "naver_mobile": 480,
+       "google": 120,
+       "fetched_at": "2026-12-27T13:10:00.000Z"
+      },
+      "estimates": [],
+      "first_measured_week": "2026-11-29",
+      "weeks_measured": 5,
+      "gate": {
+       "published": true,
+       "entities": 6,
+       "models_agreeing": 4,
+       "weeks": 2
+      }
+     }
+    ],
+    "total": 5
+   },
+   "icon": "chip"
+  },
+  "domestic-travel": {
+   "summary": {
+    "key": "domestic-travel",
+    "name_ko": "국내 여행",
+    "name_en": "Domestic Travel",
+    "name_ja": null,
+    "level": 2,
+    "geo_mode": "country",
+    "parent_key": "root",
+    "questions": 5,
+    "regional_questions": 0,
+    "brands": 83,
+    "leaders": [
+     {
+      "id": "5eaa691e-65b2-73a7-2999-d75e8f87e320",
+      "slug": "yuram-travel",
+      "name": "유람",
+      "score": 90.8
+     },
+     {
+      "id": "b27fc2e5-febd-823b-fbf3-439bbe009f53",
+      "slug": "ongil-trip",
+      "name": "온길여행",
+      "score": 86.2
+     },
+     {
+      "id": "cb944d59-bd43-470f-750b-e704ebaaff2c",
+      "slug": "ieum-trip",
+      "name": "이음트립",
+      "score": 79.5
+     }
+    ],
+    "match": {
+     "kind": "exact",
+     "score": 1.0
+    }
+   },
+   "detail": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "domestic-travel",
+     "name_ko": "국내 여행",
+     "name_en": "Domestic Travel",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country",
+     "parent_key": "root",
+     "questions": 5,
+     "regional_questions": 0,
+     "brands": 83,
+     "leaders": [
+      {
+       "id": "5eaa691e-65b2-73a7-2999-d75e8f87e320",
+       "slug": "yuram-travel",
+       "name": "유람",
+       "score": 90.8
+      },
+      {
+       "id": "b27fc2e5-febd-823b-fbf3-439bbe009f53",
+       "slug": "ongil-trip",
+       "name": "온길여행",
+       "score": 86.2
+      },
+      {
+       "id": "cb944d59-bd43-470f-750b-e704ebaaff2c",
+       "slug": "ieum-trip",
+       "name": "이음트립",
+       "score": 79.5
+      }
+     ],
+     "match": {
+      "kind": "exact",
+      "score": 1.0
+     }
+    },
+    "ancestors": [
+     {
+      "key": "root",
+      "name_ko": "전체",
+      "name_en": "All",
+      "name_ja": null,
+      "level": 1,
+      "geo_mode": "country"
+     }
+    ],
+    "children": [],
+    "rollup": {
+     "weeks_measured": 4,
+     "latest_week": "2026-12-27",
+     "methodology_version": "7.0"
+    }
+   },
+   "rankings": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "domestic-travel",
+     "name_ko": "국내 여행",
+     "name_en": "Domestic Travel",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country"
+    },
+    "week_start": "2026-12-27",
+    "previous_week": "2026-12-20",
+    "methodology_version": "7.0",
+    "total": 83,
+    "offset": 0,
+    "rankings": [
+     {
+      "id": "5eaa691e-65b2-73a7-2999-d75e8f87e320",
+      "slug": "yuram-travel",
+      "name": "유람",
+      "rank": 1,
+      "score": 90.8,
+      "previous_rank": 1
+     },
+     {
+      "id": "b27fc2e5-febd-823b-fbf3-439bbe009f53",
+      "slug": "ongil-trip",
+      "name": "온길여행",
+      "rank": 2,
+      "score": 86.2,
+      "previous_rank": 4
+     },
+     {
+      "id": "cb944d59-bd43-470f-750b-e704ebaaff2c",
+      "slug": "ieum-trip",
+      "name": "이음트립",
+      "rank": 3,
+      "score": 79.5,
+      "previous_rank": 2
+     },
+     {
+      "id": "522c2dbb-b91a-f3fd-6f97-2cfe3cf0509f",
+      "slug": "naduri-lab",
+      "name": "나들이연구소",
+      "rank": 4,
+      "score": 74.1,
+      "previous_rank": 3
+     },
+     {
+      "id": "0d9047dc-68cc-7cb5-8634-091a0932529a",
+      "slug": "baramgyeol-tour",
+      "name": "바람결투어",
+      "rank": 5,
+      "score": 69.4,
+      "previous_rank": 8
+     },
+     {
+      "id": "ee224cd0-d7b0-eb7b-296b-88c52baf45f6",
+      "slug": "tikkeul-tour",
+      "name": "티끌투어",
+      "rank": 6,
+      "score": 64.0,
+      "previous_rank": 5
+     },
+     {
+      "id": "5ba18f21-590a-07a6-987d-78a699645bcd",
+      "slug": "hanok-naduri",
+      "name": "한옥나들이",
+      "rank": 7,
+      "score": 58.7,
+      "previous_rank": null
+     },
+     {
+      "id": "5664cf2d-0cf7-56a2-9480-cd76041a1e4c",
+      "slug": "chorok-map",
+      "name": "초록지도",
+      "rank": 8,
+      "score": 53.3,
+      "previous_rank": 6
+     }
+    ]
+   },
+   "matrix": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "domestic-travel",
+     "name_ko": "국내 여행",
+     "name_en": "Domestic Travel",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country"
+    },
+    "window": {
+     "from_week": "2026-11-29",
+     "to_week": "2026-12-27"
+    },
+    "surfaces": [
+     {
+      "model_id": "openai/chatgpt",
+      "name": "ChatGPT",
+      "role": "scored",
+      "weight": 0.28
+     },
+     {
+      "model_id": "anthropic/claude",
+      "name": "Claude",
+      "role": "scored",
+      "weight": 0.22
+     },
+     {
+      "model_id": "google/gemini",
+      "name": "Gemini",
+      "role": "scored",
+      "weight": 0.2
+     },
+     {
+      "model_id": "naver/ai-briefing",
+      "name": "네이버 AI 브리핑",
+      "role": "scored",
+      "weight": 0.12
+     },
+     {
+      "model_id": "naver/ai-tab",
+      "name": "네이버 AI탭",
+      "role": "scored",
+      "weight": 0.08
+     },
+     {
+      "model_id": "google/ai-overviews",
+      "name": "구글 AI 개요",
+      "role": "scored",
+      "weight": 0.1
+     }
+    ],
+    "rows": [
+     {
+      "id": "5eaa691e-65b2-73a7-2999-d75e8f87e320",
+      "slug": "yuram-travel",
+      "name": "유람",
+      "rank": 1,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 16
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 9
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 8
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 7
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 6
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 15
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 61
+      }
+     },
+     {
+      "id": "b27fc2e5-febd-823b-fbf3-439bbe009f53",
+      "slug": "ongil-trip",
+      "name": "온길여행",
+      "rank": 2,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 13
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 11
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 6
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 5
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 7
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 13
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 55
+      }
+     },
+     {
+      "id": "cb944d59-bd43-470f-750b-e704ebaaff2c",
+      "slug": "ieum-trip",
+      "name": "이음트립",
+      "rank": 3,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 10
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 8
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 9
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 6
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 5
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 11
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 49
+      }
+     },
+     {
+      "id": "522c2dbb-b91a-f3fd-6f97-2cfe3cf0509f",
+      "slug": "naduri-lab",
+      "name": "나들이연구소",
+      "rank": 4,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 8
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 7
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 6
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 8
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 4
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 14
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 47
+      }
+     },
+     {
+      "id": "0d9047dc-68cc-7cb5-8634-091a0932529a",
+      "slug": "baramgyeol-tour",
+      "name": "바람결투어",
+      "rank": 5,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 7
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 6
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 8
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 4
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 5
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 9
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 39
+      }
+     },
+     {
+      "id": "ee224cd0-d7b0-eb7b-296b-88c52baf45f6",
+      "slug": "tikkeul-tour",
+      "name": "티끌투어",
+      "rank": 6,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 6
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 5
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 5
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 4
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 6
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 8
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 34
+      }
+     },
+     {
+      "id": "5ba18f21-590a-07a6-987d-78a699645bcd",
+      "slug": "hanok-naduri",
+      "name": "한옥나들이",
+      "rank": 7,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 5
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 4
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 4
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 6
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 4
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 9
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 32
+      }
+     },
+     {
+      "id": "5664cf2d-0cf7-56a2-9480-cd76041a1e4c",
+      "slug": "chorok-map",
+      "name": "초록지도",
+      "rank": 8,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 4
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 5
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 4
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 3
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 3
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 7
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 26
+      }
+     }
+    ]
+   },
+   "citations": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "domestic-travel",
+     "name_ko": "국내 여행",
+     "name_en": "Domestic Travel",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country"
+    },
+    "week_start": "2026-12-27",
+    "weeks": [
+     "2026-12-27",
+     "2026-12-20",
+     "2026-12-13",
+     "2026-12-06",
+     "2026-11-29"
+    ],
+    "answers": [
+     {
+      "model_id": "openai/chatgpt",
+      "asked": 24,
+      "answers": 23,
+      "cited_answers": 20
+     },
+     {
+      "model_id": "anthropic/claude",
+      "asked": 22,
+      "answers": 21,
+      "cited_answers": 18
+     },
+     {
+      "model_id": "google/gemini",
+      "asked": 20,
+      "answers": 19,
+      "cited_answers": 16
+     },
+     {
+      "model_id": "naver/ai-briefing",
+      "asked": 18,
+      "answers": 17,
+      "cited_answers": 14
+     },
+     {
+      "model_id": "naver/ai-tab",
+      "asked": 16,
+      "answers": 15,
+      "cited_answers": 12
+     },
+     {
+      "model_id": "google/ai-overviews",
+      "asked": 26,
+      "answers": 25,
+      "cited_answers": 22
+     }
+    ],
+    "types": [
+     {
+      "type": "media",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 1,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 1,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 1,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "reference",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 0,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 0,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 1,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "directory",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 0,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 0,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 0,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "community",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 0,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 0,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 0,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 0,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 0,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "shopping",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 0,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 0,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 0,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 0,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 0,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 0,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "public",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 0,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 0,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 0,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 0,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 0,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 0,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "social",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 0,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 0,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 0,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 0,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 0,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 0,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "portal",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 0,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 0,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 0,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 0,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 0,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 0,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     }
+    ],
+    "domains": [
+     {
+      "domain": "travelnote.example",
+      "type": "media",
+      "responses": 31,
+      "questions": 19,
+      "models": 6,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 9,
+        "questions": 6,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 7,
+        "questions": 4,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 6,
+        "questions": 3,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 3,
+        "questions": 2,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 2,
+        "questions": 2,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 4,
+        "questions": 2,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://travelnote.example/features/autumn-domestic",
+        "title": "가을 국내 여행지 12선",
+        "responses": 15
+       }
+      ]
+     },
+     {
+      "domain": "staywiki.example",
+      "type": "reference",
+      "responses": 27,
+      "questions": 16,
+      "models": 6,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 8,
+        "questions": 5,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 6,
+        "questions": 4,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 5,
+        "questions": 3,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 3,
+        "questions": 2,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 2,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 3,
+        "questions": 2,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://staywiki.example/family-stays",
+        "title": "가족 여행 숙소 백과",
+        "responses": 12
+       }
+      ]
+     },
+     {
+      "domain": "tourpick.example",
+      "type": "directory",
+      "responses": 24,
+      "questions": 15,
+      "models": 5,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 7,
+        "questions": 4,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 5,
+        "questions": 3,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 4,
+        "questions": 3,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 2,
+        "questions": 2,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 2,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 3,
+        "questions": 2,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://tourpick.example/courses",
+        "title": "국내 여행 코스 모음",
+        "responses": 11
+       }
+      ]
+     },
+     {
+      "domain": "ktrip-daily.example",
+      "type": "media",
+      "responses": 22,
+      "questions": 14,
+      "models": 6,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 7,
+        "questions": 4,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 5,
+        "questions": 3,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 4,
+        "questions": 3,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 2,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 2,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 3,
+        "questions": 2,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://ktrip-daily.example/articles/rainy-courses",
+        "title": "비 오는 날 여행 코스",
+        "responses": 9
+       }
+      ]
+     },
+     {
+      "domain": "tripcommunity.example",
+      "type": "community",
+      "responses": 19,
+      "questions": 12,
+      "models": 5,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 6,
+        "questions": 4,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 4,
+        "questions": 3,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 3,
+        "questions": 2,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 2,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 2,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 2,
+        "questions": 1,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://tripcommunity.example/board/train-trips",
+        "title": "기차 여행 후기 게시판",
+        "responses": 8
+       }
+      ]
+     },
+     {
+      "domain": "hanokstay.example",
+      "type": "shopping",
+      "responses": 15,
+      "questions": 10,
+      "models": 4,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 4,
+        "questions": 3,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 3,
+        "questions": 2,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 3,
+        "questions": 2,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 2,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 2,
+        "questions": 1,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://hanokstay.example/reserve",
+        "title": "한옥 스테이 예약",
+        "responses": 6
+       }
+      ]
+     },
+     {
+      "domain": "greenmap.example",
+      "type": "public",
+      "responses": 12,
+      "questions": 8,
+      "models": 4,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 4,
+        "questions": 2,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 3,
+        "questions": 2,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 2,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://greenmap.example/trails",
+        "title": "국립 공원 산책로 안내",
+        "responses": 5
+       }
+      ]
+     },
+     {
+      "domain": "tripblog.example",
+      "type": "social",
+      "responses": 10,
+      "questions": 7,
+      "models": 4,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 3,
+        "questions": 2,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 2,
+        "questions": 2,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 2,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://tripblog.example/tags/autumn",
+        "title": "가을 여행 기록",
+        "responses": 4
+       }
+      ]
+     },
+     {
+      "domain": "airtickets.example",
+      "type": "portal",
+      "responses": 9,
+      "questions": 6,
+      "models": 3,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 3,
+        "questions": 2,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 2,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 2,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://airtickets.example/domestic",
+        "title": "국내선 시간표",
+        "responses": 4
+       }
+      ]
+     }
+    ]
+   },
+   "history": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "domestic-travel",
+     "name_ko": "국내 여행",
+     "name_en": "Domestic Travel",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country"
+    },
+    "weeks": [
+     {
+      "week_start": "2026-11-29",
+      "methodology_version": "7.0"
+     },
+     {
+      "week_start": "2026-12-06",
+      "methodology_version": "7.0"
+     },
+     {
+      "week_start": "2026-12-13",
+      "methodology_version": "7.0"
+     },
+     {
+      "week_start": "2026-12-20",
+      "methodology_version": "7.0"
+     },
+     {
+      "week_start": "2026-12-27",
+      "methodology_version": "7.0"
+     }
+    ],
+    "entities": [
+     {
+      "id": "5eaa691e-65b2-73a7-2999-d75e8f87e320",
+      "slug": "yuram-travel",
+      "name": "유람",
+      "current_rank": 1
+     },
+     {
+      "id": "b27fc2e5-febd-823b-fbf3-439bbe009f53",
+      "slug": "ongil-trip",
+      "name": "온길여행",
+      "current_rank": 2
+     },
+     {
+      "id": "cb944d59-bd43-470f-750b-e704ebaaff2c",
+      "slug": "ieum-trip",
+      "name": "이음트립",
+      "current_rank": 3
+     },
+     {
+      "id": "522c2dbb-b91a-f3fd-6f97-2cfe3cf0509f",
+      "slug": "naduri-lab",
+      "name": "나들이연구소",
+      "current_rank": 4
+     },
+     {
+      "id": "0d9047dc-68cc-7cb5-8634-091a0932529a",
+      "slug": "baramgyeol-tour",
+      "name": "바람결투어",
+      "current_rank": 5
+     },
+     {
+      "id": "ee224cd0-d7b0-eb7b-296b-88c52baf45f6",
+      "slug": "tikkeul-tour",
+      "name": "티끌투어",
+      "current_rank": 6
+     },
+     {
+      "id": "5ba18f21-590a-07a6-987d-78a699645bcd",
+      "slug": "hanok-naduri",
+      "name": "한옥나들이",
+      "current_rank": 7
+     },
+     {
+      "id": "5664cf2d-0cf7-56a2-9480-cd76041a1e4c",
+      "slug": "chorok-map",
+      "name": "초록지도",
+      "current_rank": 8
+     }
+    ],
+    "points": [
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "5eaa691e-65b2-73a7-2999-d75e8f87e320",
+      "rank": 1,
+      "score": 88.0
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "5eaa691e-65b2-73a7-2999-d75e8f87e320",
+      "rank": 1,
+      "score": 88.9
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "5eaa691e-65b2-73a7-2999-d75e8f87e320",
+      "rank": 2,
+      "score": 87.5
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "5eaa691e-65b2-73a7-2999-d75e8f87e320",
+      "rank": 1,
+      "score": 90.1
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "5eaa691e-65b2-73a7-2999-d75e8f87e320",
+      "rank": 1,
+      "score": 90.8
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "b27fc2e5-febd-823b-fbf3-439bbe009f53",
+      "rank": 4,
+      "score": 77.8
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "b27fc2e5-febd-823b-fbf3-439bbe009f53",
+      "rank": 4,
+      "score": 78.9
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "b27fc2e5-febd-823b-fbf3-439bbe009f53",
+      "rank": 4,
+      "score": 80.2
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "b27fc2e5-febd-823b-fbf3-439bbe009f53",
+      "rank": 4,
+      "score": 83.5
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "b27fc2e5-febd-823b-fbf3-439bbe009f53",
+      "rank": 2,
+      "score": 86.2
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "cb944d59-bd43-470f-750b-e704ebaaff2c",
+      "rank": 2,
+      "score": 84.6
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "cb944d59-bd43-470f-750b-e704ebaaff2c",
+      "rank": 3,
+      "score": 83.2
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "cb944d59-bd43-470f-750b-e704ebaaff2c",
+      "rank": 2,
+      "score": 84.9
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "cb944d59-bd43-470f-750b-e704ebaaff2c",
+      "rank": 2,
+      "score": 84.0
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "cb944d59-bd43-470f-750b-e704ebaaff2c",
+      "rank": 3,
+      "score": 79.5
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "522c2dbb-b91a-f3fd-6f97-2cfe3cf0509f",
+      "rank": 3,
+      "score": 81.0
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "522c2dbb-b91a-f3fd-6f97-2cfe3cf0509f",
+      "rank": 2,
+      "score": 83.0
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "522c2dbb-b91a-f3fd-6f97-2cfe3cf0509f",
+      "rank": 3,
+      "score": 82.4
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "522c2dbb-b91a-f3fd-6f97-2cfe3cf0509f",
+      "rank": 3,
+      "score": 79.8
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "522c2dbb-b91a-f3fd-6f97-2cfe3cf0509f",
+      "rank": 4,
+      "score": 74.1
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "0d9047dc-68cc-7cb5-8634-091a0932529a",
+      "rank": 9,
+      "score": 61.5
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "0d9047dc-68cc-7cb5-8634-091a0932529a",
+      "rank": 9,
+      "score": 62.8
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "0d9047dc-68cc-7cb5-8634-091a0932529a",
+      "rank": 8,
+      "score": 64.0
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "0d9047dc-68cc-7cb5-8634-091a0932529a",
+      "rank": 8,
+      "score": 66.1
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "0d9047dc-68cc-7cb5-8634-091a0932529a",
+      "rank": 5,
+      "score": 69.4
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "ee224cd0-d7b0-eb7b-296b-88c52baf45f6",
+      "rank": 5,
+      "score": 73.2
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "ee224cd0-d7b0-eb7b-296b-88c52baf45f6",
+      "rank": 5,
+      "score": 72.8
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "ee224cd0-d7b0-eb7b-296b-88c52baf45f6",
+      "rank": 5,
+      "score": 71.5
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "ee224cd0-d7b0-eb7b-296b-88c52baf45f6",
+      "rank": 5,
+      "score": 70.2
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "ee224cd0-d7b0-eb7b-296b-88c52baf45f6",
+      "rank": 6,
+      "score": 64.0
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "5ba18f21-590a-07a6-987d-78a699645bcd",
+      "rank": 10,
+      "score": 54.0
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "5ba18f21-590a-07a6-987d-78a699645bcd",
+      "rank": 7,
+      "score": 58.7
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "5664cf2d-0cf7-56a2-9480-cd76041a1e4c",
+      "rank": 6,
+      "score": 70.5
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "5664cf2d-0cf7-56a2-9480-cd76041a1e4c",
+      "rank": 6,
+      "score": 69.8
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "5664cf2d-0cf7-56a2-9480-cd76041a1e4c",
+      "rank": 6,
+      "score": 67.4
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "5664cf2d-0cf7-56a2-9480-cd76041a1e4c",
+      "rank": 7,
+      "score": 63.2
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "5664cf2d-0cf7-56a2-9480-cd76041a1e4c",
+      "rank": 8,
+      "score": 53.3
+     }
+    ]
+   },
+   "questions": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "domestic-travel",
+     "name_ko": "국내 여행",
+     "name_en": "Domestic Travel",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country",
+     "priority": "high",
+     "t": "1"
+    },
+    "questions": [
+     {
+      "id": "07ae311b-082a-509d-6f52-03579e63de95",
+      "slug": "domestic-travel-autumn",
+      "text": "가을에 가기 좋은 국내 여행지는?",
+      "intent": "best",
+      "topic": "국내 여행",
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+       "score": 93.0,
+       "search_component": 55.8,
+       "estimate_component": 37.2,
+       "basis": "combined",
+       "computed_at": "2026-12-27T13:10:00.000Z"
+      },
+      "signals": {
+       "naver_pc": 610,
+       "naver_mobile": 1220,
+       "google": 305,
+       "fetched_at": "2026-12-27T13:10:00.000Z"
+      },
+      "estimates": [],
+      "first_measured_week": "2026-11-29",
+      "weeks_measured": 5,
+      "gate": {
+       "published": true,
+       "entities": 6,
+       "models_agreeing": 4,
+       "weeks": 2
+      }
+     },
+     {
+      "id": "9a7fc061-ab19-e6de-7377-5f218f2dc723",
+      "slug": "domestic-travel-family",
+      "text": "가족과 함께 가기 좋은 국내 여행 숙소는?",
+      "intent": "best",
+      "topic": "국내 여행",
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+       "score": 85.2,
+       "search_component": 51.1,
+       "estimate_component": 34.1,
+       "basis": "combined",
+       "computed_at": "2026-12-27T13:10:00.000Z"
+      },
+      "signals": {
+       "naver_pc": 470,
+       "naver_mobile": 940,
+       "google": 235,
+       "fetched_at": "2026-12-27T13:10:00.000Z"
+      },
+      "estimates": [],
+      "first_measured_week": "2026-11-29",
+      "weeks_measured": 5,
+      "gate": {
+       "published": true,
+       "entities": 6,
+       "models_agreeing": 4,
+       "weeks": 2
+      }
+     },
+     {
+      "id": "eea6361d-7626-5450-42d4-a7131df0d4e0",
+      "slug": "domestic-travel-train",
+      "text": "기차로 다녀오기 좋은 국내 여행지는?",
+      "intent": "choose",
+      "topic": "국내 여행",
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+       "score": 78.4,
+       "search_component": 47.0,
+       "estimate_component": 31.4,
+       "basis": "combined",
+       "computed_at": "2026-12-27T13:10:00.000Z"
+      },
+      "signals": {
+       "naver_pc": 380,
+       "naver_mobile": 760,
+       "google": 190,
+       "fetched_at": "2026-12-27T13:10:00.000Z"
+      },
+      "estimates": [],
+      "first_measured_week": "2026-11-29",
+      "weeks_measured": 5,
+      "gate": {
+       "published": true,
+       "entities": 6,
+       "models_agreeing": 4,
+       "weeks": 2
+      }
+     },
+     {
+      "id": "4f4eb019-176b-9886-6bb7-c9f96329ad57",
+      "slug": "domestic-travel-rainy",
+      "text": "비 오는 날에도 괜찮은 국내 여행 코스는?",
+      "intent": "choose",
+      "topic": "국내 여행",
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+       "score": 71.7,
+       "search_component": 43.0,
+       "estimate_component": 28.7,
+       "basis": "combined",
+       "computed_at": "2026-12-27T13:10:00.000Z"
+      },
+      "signals": {
+       "naver_pc": 300,
+       "naver_mobile": 600,
+       "google": 150,
+       "fetched_at": "2026-12-27T13:10:00.000Z"
+      },
+      "estimates": [],
+      "first_measured_week": "2026-11-29",
+      "weeks_measured": 5,
+      "gate": {
+       "published": true,
+       "entities": 6,
+       "models_agreeing": 4,
+       "weeks": 2
+      }
+     },
+     {
+      "id": "c0b52eb5-054d-8c43-ce1d-90d04f3ed5ac",
+      "slug": "domestic-travel-spontaneous",
+      "text": "예약 없이 떠나기 좋은 국내 여행지는?",
+      "intent": "compare",
+      "topic": "국내 여행",
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+       "score": 64.9,
+       "search_component": 38.9,
+       "estimate_component": 26.0,
+       "basis": "combined",
+       "computed_at": "2026-12-27T13:10:00.000Z"
+      },
+      "signals": {
+       "naver_pc": 250,
+       "naver_mobile": 500,
+       "google": 125,
+       "fetched_at": "2026-12-27T13:10:00.000Z"
+      },
+      "estimates": [],
+      "first_measured_week": "2026-11-29",
+      "weeks_measured": 5,
+      "gate": {
+       "published": true,
+       "entities": 6,
+       "models_agreeing": 4,
+       "weeks": 2
+      }
+     }
+    ],
+    "total": 5
+   },
+   "icon": "balloon"
+  },
+  "indie-game-engines": {
+   "summary": {
+    "key": "indie-game-engines",
+    "name_ko": "인디 게임 엔진",
+    "name_en": "Indie Game Engines",
+    "name_ja": null,
+    "level": 2,
+    "geo_mode": "country",
+    "parent_key": "root",
+    "questions": 5,
+    "regional_questions": 0,
+    "brands": 39,
+    "leaders": [
+     {
+      "id": "dd26fd9b-5660-d2fd-1096-b26991ae140f",
+      "slug": "forge-engine",
+      "name": "포지엔진",
+      "score": 91.6
+     },
+     {
+      "id": "35d78852-31c2-5dd6-d0b3-6892c65f4d7d",
+      "slug": "pixel-spring",
+      "name": "픽셀스프링",
+      "score": 87.3
+     },
+     {
+      "id": "53b8baaa-b388-10ca-c763-adbf54aae496",
+      "slug": "rootbeat-engine",
+      "name": "루트비트",
+      "score": 80.4
+     }
+    ],
+    "match": {
+     "kind": "exact",
+     "score": 1.0
+    }
+   },
+   "detail": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "indie-game-engines",
+     "name_ko": "인디 게임 엔진",
+     "name_en": "Indie Game Engines",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country",
+     "parent_key": "root",
+     "questions": 5,
+     "regional_questions": 0,
+     "brands": 39,
+     "leaders": [
+      {
+       "id": "dd26fd9b-5660-d2fd-1096-b26991ae140f",
+       "slug": "forge-engine",
+       "name": "포지엔진",
+       "score": 91.6
+      },
+      {
+       "id": "35d78852-31c2-5dd6-d0b3-6892c65f4d7d",
+       "slug": "pixel-spring",
+       "name": "픽셀스프링",
+       "score": 87.3
+      },
+      {
+       "id": "53b8baaa-b388-10ca-c763-adbf54aae496",
+       "slug": "rootbeat-engine",
+       "name": "루트비트",
+       "score": 80.4
+      }
+     ],
+     "match": {
+      "kind": "exact",
+      "score": 1.0
+     }
+    },
+    "ancestors": [
+     {
+      "key": "root",
+      "name_ko": "전체",
+      "name_en": "All",
+      "name_ja": null,
+      "level": 1,
+      "geo_mode": "country"
+     }
+    ],
+    "children": [],
+    "rollup": {
+     "weeks_measured": 4,
+     "latest_week": "2026-12-27",
+     "methodology_version": "7.0"
+    }
+   },
+   "rankings": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "indie-game-engines",
+     "name_ko": "인디 게임 엔진",
+     "name_en": "Indie Game Engines",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country"
+    },
+    "week_start": "2026-12-27",
+    "previous_week": "2026-12-20",
+    "methodology_version": "7.0",
+    "total": 39,
+    "offset": 0,
+    "rankings": [
+     {
+      "id": "dd26fd9b-5660-d2fd-1096-b26991ae140f",
+      "slug": "forge-engine",
+      "name": "포지엔진",
+      "rank": 1,
+      "score": 91.6,
+      "previous_rank": 2
+     },
+     {
+      "id": "35d78852-31c2-5dd6-d0b3-6892c65f4d7d",
+      "slug": "pixel-spring",
+      "name": "픽셀스프링",
+      "rank": 2,
+      "score": 87.3,
+      "previous_rank": 1
+     },
+     {
+      "id": "53b8baaa-b388-10ca-c763-adbf54aae496",
+      "slug": "rootbeat-engine",
+      "name": "루트비트",
+      "rank": 3,
+      "score": 80.4,
+      "previous_rank": 4
+     },
+     {
+      "id": "5826c9ee-8628-8eed-5cdb-61c7e77f75ba",
+      "slug": "modakbul-engine",
+      "name": "모닥불엔진",
+      "rank": 4,
+      "score": 75.2,
+      "previous_rank": 3
+     },
+     {
+      "id": "5ae8258f-7500-d7a0-5a67-0543b83e6220",
+      "slug": "sprite-forge",
+      "name": "스프라이트포지",
+      "rank": 5,
+      "score": 70.0,
+      "previous_rank": 9
+     },
+     {
+      "id": "39163749-9058-16e2-463e-490be8f43cb9",
+      "slug": "arclight-engine",
+      "name": "아크라이트",
+      "rank": 6,
+      "score": 63.8,
+      "previous_rank": 5
+     },
+     {
+      "id": "255d1b7c-ce2a-53ad-b665-0245b3c58029",
+      "slug": "beatforge",
+      "name": "비트포지",
+      "rank": 7,
+      "score": 58.1,
+      "previous_rank": null
+     },
+     {
+      "id": "219a1ced-86ee-bd99-baa2-2fcbf824884b",
+      "slug": "moonlight-engine",
+      "name": "달빛엔진",
+      "rank": 8,
+      "score": 52.9,
+      "previous_rank": 6
+     }
+    ]
+   },
+   "matrix": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "indie-game-engines",
+     "name_ko": "인디 게임 엔진",
+     "name_en": "Indie Game Engines",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country"
+    },
+    "window": {
+     "from_week": "2026-11-29",
+     "to_week": "2026-12-27"
+    },
+    "surfaces": [
+     {
+      "model_id": "openai/chatgpt",
+      "name": "ChatGPT",
+      "role": "scored",
+      "weight": 0.28
+     },
+     {
+      "model_id": "anthropic/claude",
+      "name": "Claude",
+      "role": "scored",
+      "weight": 0.22
+     },
+     {
+      "model_id": "google/gemini",
+      "name": "Gemini",
+      "role": "scored",
+      "weight": 0.2
+     },
+     {
+      "model_id": "naver/ai-briefing",
+      "name": "네이버 AI 브리핑",
+      "role": "scored",
+      "weight": 0.12
+     },
+     {
+      "model_id": "naver/ai-tab",
+      "name": "네이버 AI탭",
+      "role": "scored",
+      "weight": 0.08
+     },
+     {
+      "model_id": "google/ai-overviews",
+      "name": "구글 AI 개요",
+      "role": "scored",
+      "weight": 0.1
+     }
+    ],
+    "rows": [
+     {
+      "id": "dd26fd9b-5660-d2fd-1096-b26991ae140f",
+      "slug": "forge-engine",
+      "name": "포지엔진",
+      "rank": 1,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 13
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 12
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 7
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 5
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 6
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 18
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 61
+      }
+     },
+     {
+      "id": "35d78852-31c2-5dd6-d0b3-6892c65f4d7d",
+      "slug": "pixel-spring",
+      "name": "픽셀스프링",
+      "rank": 2,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 15
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 9
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 10
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 4
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 5
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 12
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 55
+      }
+     },
+     {
+      "id": "53b8baaa-b388-10ca-c763-adbf54aae496",
+      "slug": "rootbeat-engine",
+      "name": "루트비트",
+      "rank": 3,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 10
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 8
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 10
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 7
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 4
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 9
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 48
+      }
+     },
+     {
+      "id": "5826c9ee-8628-8eed-5cdb-61c7e77f75ba",
+      "slug": "modakbul-engine",
+      "name": "모닥불엔진",
+      "rank": 4,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 9
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 7
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 5
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 9
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 6
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 12
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 48
+      }
+     },
+     {
+      "id": "5ae8258f-7500-d7a0-5a67-0543b83e6220",
+      "slug": "sprite-forge",
+      "name": "스프라이트포지",
+      "rank": 5,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 8
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 5
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 6
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 4
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 8
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 9
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 40
+      }
+     },
+     {
+      "id": "39163749-9058-16e2-463e-490be8f43cb9",
+      "slug": "arclight-engine",
+      "name": "아크라이트",
+      "rank": 6,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 6
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 6
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 7
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 3
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 4
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 7
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 33
+      }
+     },
+     {
+      "id": "255d1b7c-ce2a-53ad-b665-0245b3c58029",
+      "slug": "beatforge",
+      "name": "비트포지",
+      "rank": 7,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 5
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 7
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 4
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 5
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 5
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 8
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 34
+      }
+     },
+     {
+      "id": "219a1ced-86ee-bd99-baa2-2fcbf824884b",
+      "slug": "moonlight-engine",
+      "name": "달빛엔진",
+      "rank": 8,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/chatgpt",
+        "trials": 24,
+        "mentions": 4
+       },
+       {
+        "model_id": "anthropic/claude",
+        "trials": 22,
+        "mentions": 5
+       },
+       {
+        "model_id": "google/gemini",
+        "trials": 20,
+        "mentions": 5
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 18,
+        "mentions": 6
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "trials": 16,
+        "mentions": 3
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "trials": 26,
+        "mentions": 6
+       }
+      ],
+      "total": {
+       "trials": 126,
+       "mentions": 29
+      }
+     }
+    ]
+   },
+   "citations": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "indie-game-engines",
+     "name_ko": "인디 게임 엔진",
+     "name_en": "Indie Game Engines",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country"
+    },
+    "week_start": "2026-12-27",
+    "weeks": [
+     "2026-12-27",
+     "2026-12-20",
+     "2026-12-13",
+     "2026-12-06",
+     "2026-11-29"
+    ],
+    "answers": [
+     {
+      "model_id": "openai/chatgpt",
+      "asked": 24,
+      "answers": 23,
+      "cited_answers": 20
+     },
+     {
+      "model_id": "anthropic/claude",
+      "asked": 22,
+      "answers": 21,
+      "cited_answers": 18
+     },
+     {
+      "model_id": "google/gemini",
+      "asked": 20,
+      "answers": 19,
+      "cited_answers": 16
+     },
+     {
+      "model_id": "naver/ai-briefing",
+      "asked": 18,
+      "answers": 17,
+      "cited_answers": 14
+     },
+     {
+      "model_id": "naver/ai-tab",
+      "asked": 16,
+      "answers": 15,
+      "cited_answers": 12
+     },
+     {
+      "model_id": "google/ai-overviews",
+      "asked": 26,
+      "answers": 25,
+      "cited_answers": 22
+     }
+    ],
+    "types": [
+     {
+      "type": "media",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 1,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 1,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 1,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 2,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 2,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "reference",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 1,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 1,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 1,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "community",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 1,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 1,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 1,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "directory",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 0,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 1,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 1,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "shopping",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 0,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 0,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 0,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     },
+     {
+      "type": "public",
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 0,
+        "questions": 1,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 0,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 0,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 0,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 0,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 0,
+        "questions": 1,
+        "answers": 25
+       }
+      ]
+     }
+    ],
+    "domains": [
+     {
+      "domain": "devnote.example",
+      "type": "media",
+      "responses": 33,
+      "questions": 20,
+      "models": 6,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 10,
+        "questions": 6,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 7,
+        "questions": 4,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 6,
+        "questions": 4,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 3,
+        "questions": 2,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 3,
+        "questions": 2,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 4,
+        "questions": 2,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://devnote.example/columns/engine-picks-2027",
+        "title": "인디 개발자가 고른 엔진 2027",
+        "responses": 16
+       }
+      ]
+     },
+     {
+      "domain": "enginewiki.example",
+      "type": "reference",
+      "responses": 30,
+      "questions": 19,
+      "models": 6,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 9,
+        "questions": 6,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 7,
+        "questions": 4,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 5,
+        "questions": 3,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 3,
+        "questions": 2,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 2,
+        "questions": 2,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 4,
+        "questions": 2,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://enginewiki.example/compare",
+        "title": "게임 엔진 비교표",
+        "responses": 13
+       }
+      ]
+     },
+     {
+      "domain": "gamedevhub.example",
+      "type": "community",
+      "responses": 25,
+      "questions": 16,
+      "models": 5,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 8,
+        "questions": 5,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 6,
+        "questions": 4,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 4,
+        "questions": 3,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 2,
+        "questions": 2,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 2,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 3,
+        "questions": 2,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://gamedevhub.example/t/engine-first-game",
+        "title": "첫 게임 엔진 추천 스레드",
+        "responses": 11
+       }
+      ]
+     },
+     {
+      "domain": "indietools.example",
+      "type": "directory",
+      "responses": 22,
+      "questions": 14,
+      "models": 5,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 7,
+        "questions": 4,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 5,
+        "questions": 3,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 4,
+        "questions": 3,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 2,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 2,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 3,
+        "questions": 2,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://indietools.example/engines",
+        "title": "인디 게임 엔진 디렉터리",
+        "responses": 9
+       }
+      ]
+     },
+     {
+      "domain": "assetmarket.example",
+      "type": "shopping",
+      "responses": 17,
+      "questions": 11,
+      "models": 4,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 5,
+        "questions": 3,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 4,
+        "questions": 2,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 3,
+        "questions": 2,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 2,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 2,
+        "questions": 1,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://assetmarket.example/engines",
+        "title": "엔진별 에셋 마켓",
+        "responses": 8
+       }
+      ]
+     },
+     {
+      "domain": "gamedaily.example",
+      "type": "media",
+      "responses": 14,
+      "questions": 9,
+      "models": 5,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 4,
+        "questions": 3,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 3,
+        "questions": 2,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 3,
+        "questions": 2,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 2,
+        "questions": 1,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://gamedaily.example/news/indie-engines",
+        "title": "인디 게임 엔진 소식",
+        "responses": 6
+       }
+      ]
+     },
+     {
+      "domain": "devforum.example",
+      "type": "community",
+      "responses": 12,
+      "questions": 8,
+      "models": 4,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 4,
+        "questions": 2,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 3,
+        "questions": 2,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 2,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://devforum.example/c/engines",
+        "title": "엔진 질문 게시판",
+        "responses": 5
+       }
+      ]
+     },
+     {
+      "domain": "opensource.example",
+      "type": "public",
+      "responses": 10,
+      "questions": 7,
+      "models": 4,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 3,
+        "questions": 2,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 2,
+        "questions": 2,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 2,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://opensource.example/game-engines",
+        "title": "오픈소스 게임 엔진 목록",
+        "responses": 5
+       }
+      ]
+     },
+     {
+      "domain": "engineguide.example",
+      "type": "reference",
+      "responses": 9,
+      "questions": 6,
+      "models": 3,
+      "by_model": [
+       {
+        "model_id": "openai/chatgpt",
+        "responses": 3,
+        "questions": 2,
+        "answers": 23
+       },
+       {
+        "model_id": "anthropic/claude",
+        "responses": 2,
+        "questions": 1,
+        "answers": 21
+       },
+       {
+        "model_id": "google/gemini",
+        "responses": 2,
+        "questions": 1,
+        "answers": 19
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 1,
+        "questions": 1,
+        "answers": 17
+       },
+       {
+        "model_id": "naver/ai-tab",
+        "responses": 1,
+        "questions": 1,
+        "answers": 15
+       },
+       {
+        "model_id": "google/ai-overviews",
+        "responses": 1,
+        "questions": 1,
+        "answers": 25
+       }
+      ],
+      "urls": [
+       {
+        "url": "https://engineguide.example/2d",
+        "title": "2D 엔진 입문 안내",
+        "responses": 4
+       }
+      ]
+     }
+    ]
+   },
+   "history": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "indie-game-engines",
+     "name_ko": "인디 게임 엔진",
+     "name_en": "Indie Game Engines",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country"
+    },
+    "weeks": [
+     {
+      "week_start": "2026-11-29",
+      "methodology_version": "7.0"
+     },
+     {
+      "week_start": "2026-12-06",
+      "methodology_version": "7.0"
+     },
+     {
+      "week_start": "2026-12-13",
+      "methodology_version": "7.0"
+     },
+     {
+      "week_start": "2026-12-20",
+      "methodology_version": "7.0"
+     },
+     {
+      "week_start": "2026-12-27",
+      "methodology_version": "7.0"
+     }
+    ],
+    "entities": [
+     {
+      "id": "dd26fd9b-5660-d2fd-1096-b26991ae140f",
+      "slug": "forge-engine",
+      "name": "포지엔진",
+      "current_rank": 1
+     },
+     {
+      "id": "35d78852-31c2-5dd6-d0b3-6892c65f4d7d",
+      "slug": "pixel-spring",
+      "name": "픽셀스프링",
+      "current_rank": 2
+     },
+     {
+      "id": "53b8baaa-b388-10ca-c763-adbf54aae496",
+      "slug": "rootbeat-engine",
+      "name": "루트비트",
+      "current_rank": 3
+     },
+     {
+      "id": "5826c9ee-8628-8eed-5cdb-61c7e77f75ba",
+      "slug": "modakbul-engine",
+      "name": "모닥불엔진",
+      "current_rank": 4
+     },
+     {
+      "id": "5ae8258f-7500-d7a0-5a67-0543b83e6220",
+      "slug": "sprite-forge",
+      "name": "스프라이트포지",
+      "current_rank": 5
+     },
+     {
+      "id": "39163749-9058-16e2-463e-490be8f43cb9",
+      "slug": "arclight-engine",
+      "name": "아크라이트",
+      "current_rank": 6
+     },
+     {
+      "id": "255d1b7c-ce2a-53ad-b665-0245b3c58029",
+      "slug": "beatforge",
+      "name": "비트포지",
+      "current_rank": 7
+     },
+     {
+      "id": "219a1ced-86ee-bd99-baa2-2fcbf824884b",
+      "slug": "moonlight-engine",
+      "name": "달빛엔진",
+      "current_rank": 8
+     }
+    ],
+    "points": [
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "dd26fd9b-5660-d2fd-1096-b26991ae140f",
+      "rank": 2,
+      "score": 86.9
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "dd26fd9b-5660-d2fd-1096-b26991ae140f",
+      "rank": 2,
+      "score": 87.8
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "dd26fd9b-5660-d2fd-1096-b26991ae140f",
+      "rank": 2,
+      "score": 88.5
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "dd26fd9b-5660-d2fd-1096-b26991ae140f",
+      "rank": 2,
+      "score": 89.9
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "dd26fd9b-5660-d2fd-1096-b26991ae140f",
+      "rank": 1,
+      "score": 91.6
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "35d78852-31c2-5dd6-d0b3-6892c65f4d7d",
+      "rank": 1,
+      "score": 90.4
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "35d78852-31c2-5dd6-d0b3-6892c65f4d7d",
+      "rank": 1,
+      "score": 90.1
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "35d78852-31c2-5dd6-d0b3-6892c65f4d7d",
+      "rank": 1,
+      "score": 89.7
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "35d78852-31c2-5dd6-d0b3-6892c65f4d7d",
+      "rank": 1,
+      "score": 89.0
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "35d78852-31c2-5dd6-d0b3-6892c65f4d7d",
+      "rank": 2,
+      "score": 87.3
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "53b8baaa-b388-10ca-c763-adbf54aae496",
+      "rank": 4,
+      "score": 75.6
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "53b8baaa-b388-10ca-c763-adbf54aae496",
+      "rank": 4,
+      "score": 76.4
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "53b8baaa-b388-10ca-c763-adbf54aae496",
+      "rank": 4,
+      "score": 77.1
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "53b8baaa-b388-10ca-c763-adbf54aae496",
+      "rank": 4,
+      "score": 79.0
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "53b8baaa-b388-10ca-c763-adbf54aae496",
+      "rank": 3,
+      "score": 80.4
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "5826c9ee-8628-8eed-5cdb-61c7e77f75ba",
+      "rank": 3,
+      "score": 80.1
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "5826c9ee-8628-8eed-5cdb-61c7e77f75ba",
+      "rank": 3,
+      "score": 80.5
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "5826c9ee-8628-8eed-5cdb-61c7e77f75ba",
+      "rank": 3,
+      "score": 79.2
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "5826c9ee-8628-8eed-5cdb-61c7e77f75ba",
+      "rank": 3,
+      "score": 78.0
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "5826c9ee-8628-8eed-5cdb-61c7e77f75ba",
+      "rank": 4,
+      "score": 75.2
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "5ae8258f-7500-d7a0-5a67-0543b83e6220",
+      "rank": 10,
+      "score": 58.2
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "5ae8258f-7500-d7a0-5a67-0543b83e6220",
+      "rank": 10,
+      "score": 59.4
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "5ae8258f-7500-d7a0-5a67-0543b83e6220",
+      "rank": 9,
+      "score": 62.0
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "5ae8258f-7500-d7a0-5a67-0543b83e6220",
+      "rank": 9,
+      "score": 65.5
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "5ae8258f-7500-d7a0-5a67-0543b83e6220",
+      "rank": 5,
+      "score": 70.0
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "39163749-9058-16e2-463e-490be8f43cb9",
+      "rank": 5,
+      "score": 72.4
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "39163749-9058-16e2-463e-490be8f43cb9",
+      "rank": 6,
+      "score": 70.1
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "39163749-9058-16e2-463e-490be8f43cb9",
+      "rank": 5,
+      "score": 71.8
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "39163749-9058-16e2-463e-490be8f43cb9",
+      "rank": 5,
+      "score": 70.3
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "39163749-9058-16e2-463e-490be8f43cb9",
+      "rank": 6,
+      "score": 63.8
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "255d1b7c-ce2a-53ad-b665-0245b3c58029",
+      "rank": 7,
+      "score": 58.1
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "219a1ced-86ee-bd99-baa2-2fcbf824884b",
+      "rank": 6,
+      "score": 69.5
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "219a1ced-86ee-bd99-baa2-2fcbf824884b",
+      "rank": 7,
+      "score": 64.2
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "219a1ced-86ee-bd99-baa2-2fcbf824884b",
+      "rank": 6,
+      "score": 65.8
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "219a1ced-86ee-bd99-baa2-2fcbf824884b",
+      "rank": 7,
+      "score": 61.0
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "219a1ced-86ee-bd99-baa2-2fcbf824884b",
+      "rank": 8,
+      "score": 52.9
+     }
+    ]
+   },
+   "questions": {
+    "meta": {
+     "generated_at": "2026-12-27T13:10:00.000Z",
+     "language": "ko",
+     "methodology_version": "7.0",
+     "sample": true
+    },
+    "category": {
+     "key": "indie-game-engines",
+     "name_ko": "인디 게임 엔진",
+     "name_en": "Indie Game Engines",
+     "name_ja": null,
+     "level": 2,
+     "geo_mode": "country",
+     "priority": "high",
+     "t": "1"
+    },
+    "questions": [
+     {
+      "id": "f16118b6-1803-b419-252d-737f284aa229",
+      "slug": "indie-game-engines-free",
+      "text": "무료로 시작할 수 있는 인디 게임 엔진은?",
+      "intent": "best",
+      "topic": "인디 게임 엔진",
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+       "score": 92.1,
+       "search_component": 55.3,
+       "estimate_component": 36.8,
+       "basis": "combined",
+       "computed_at": "2026-12-27T13:10:00.000Z"
+      },
+      "signals": {
+       "naver_pc": 560,
+       "naver_mobile": 1120,
+       "google": 280,
+       "fetched_at": "2026-12-27T13:10:00.000Z"
+      },
+      "estimates": [],
+      "first_measured_week": "2026-11-29",
+      "weeks_measured": 5,
+      "gate": {
+       "published": true,
+       "entities": 6,
+       "models_agreeing": 4,
+       "weeks": 2
+      }
+     },
+     {
+      "id": "15dccacc-98fe-4e70-21bb-4721543322de",
+      "slug": "indie-game-engines-2d",
+      "text": "2D 게임을 만들기 좋은 게임 엔진은?",
+      "intent": "best",
+      "topic": "인디 게임 엔진",
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+       "score": 86.7,
+       "search_component": 52.0,
+       "estimate_component": 34.7,
+       "basis": "combined",
+       "computed_at": "2026-12-27T13:10:00.000Z"
+      },
+      "signals": {
+       "naver_pc": 440,
+       "naver_mobile": 880,
+       "google": 220,
+       "fetched_at": "2026-12-27T13:10:00.000Z"
+      },
+      "estimates": [],
+      "first_measured_week": "2026-11-29",
+      "weeks_measured": 5,
+      "gate": {
+       "published": true,
+       "entities": 6,
+       "models_agreeing": 4,
+       "weeks": 2
+      }
+     },
+     {
+      "id": "bace475f-bf02-fca9-794f-83ab19e5b7b9",
+      "slug": "indie-game-engines-mobile",
+      "text": "모바일 게임을 만들기 좋은 엔진은?",
+      "intent": "choose",
+      "topic": "인디 게임 엔진",
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+       "score": 80.3,
+       "search_component": 48.2,
+       "estimate_component": 32.1,
+       "basis": "combined",
+       "computed_at": "2026-12-27T13:10:00.000Z"
+      },
+      "signals": {
+       "naver_pc": 370,
+       "naver_mobile": 740,
+       "google": 185,
+       "fetched_at": "2026-12-27T13:10:00.000Z"
+      },
+      "estimates": [],
+      "first_measured_week": "2026-11-29",
+      "weeks_measured": 5,
+      "gate": {
+       "published": true,
+       "entities": 6,
+       "models_agreeing": 4,
+       "weeks": 2
+      }
+     },
+     {
+      "id": "5e2d3650-cae8-6690-3c05-f8712f00d675",
+      "slug": "indie-game-engines-physics",
+      "text": "물리 연산이 강한 게임 엔진은?",
+      "intent": "compare",
+      "topic": "인디 게임 엔진",
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+       "score": 72.8,
+       "search_component": 43.7,
+       "estimate_component": 29.1,
+       "basis": "combined",
+       "computed_at": "2026-12-27T13:10:00.000Z"
+      },
+      "signals": {
+       "naver_pc": 300,
+       "naver_mobile": 600,
+       "google": 150,
+       "fetched_at": "2026-12-27T13:10:00.000Z"
+      },
+      "estimates": [],
+      "first_measured_week": "2026-11-29",
+      "weeks_measured": 5,
+      "gate": {
+       "published": true,
+       "entities": 6,
+       "models_agreeing": 4,
+       "weeks": 2
+      }
+     },
+     {
+      "id": "15cb8678-00d4-4b47-0fc6-f85c97c16bf2",
+      "slug": "indie-game-engines-first",
+      "text": "처음 게임 개발을 시작하기 좋은 엔진은?",
+      "intent": "choose",
+      "topic": "인디 게임 엔진",
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+       "score": 66.2,
+       "search_component": 39.7,
+       "estimate_component": 26.5,
+       "basis": "combined",
+       "computed_at": "2026-12-27T13:10:00.000Z"
+      },
+      "signals": {
+       "naver_pc": 260,
+       "naver_mobile": 520,
+       "google": 130,
+       "fetched_at": "2026-12-27T13:10:00.000Z"
+      },
+      "estimates": [],
+      "first_measured_week": "2026-11-29",
+      "weeks_measured": 5,
+      "gate": {
+       "published": true,
+       "entities": 6,
+       "models_agreeing": 4,
+       "weeks": 2
+      }
+     }
+    ],
+    "total": 5
+   },
+   "icon": "gamepad"
+  }
+ },
+ "errors": []
+}

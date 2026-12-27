@@ -1,0 +1,71 @@
+================================================================
+ RPG BGM & AMBIENCE LOOP PACK #5 (v1.0) - LICENSE
+================================================================
+
+This license applies to every sound recording, metadata and file in this
+package (the "Assets"). By downloading, copying or using the Assets you
+agree to the terms below.
+
+1. GRANT OF LICENSE
+   You are granted a non-exclusive, worldwide, perpetual, royalty-free
+   license to use, modify and incorporate the Assets into unlimited
+   personal and commercial projects, including:
+   - video games, apps, VR/AR experiences and interactive media (free or paid)
+   - videos, streams, podcasts, trailers, thumbnails and promotional material
+   - tabletop / RPG tools, mods, prototypes and educational projects
+   - client work and commissioned projects
+   - live streams and monetised broadcasts
+
+2. MODIFICATION
+   You may edit, trim, loop, pitch-shift, time-stretch, layer, remix,
+   re-arrange, filter and otherwise adapt the Assets. Modified versions
+   remain subject to this license when they are distributed as standalone
+   audio files (see section 3).
+
+3. RESTRICTIONS
+   You may NOT:
+   a) resell, redistribute, sublicense, share, give away or publish the Assets
+      or modified versions of them as standalone files, asset packs, music
+      packs, ambience packs, sound packs, template packs, freebies or on
+      marketplaces / asset stores;
+   b) upload the Assets to open-source repositories, file-sharing sites,
+      cloud drives with public access or AI training datasets;
+   c) claim authorship or copyright of the original Assets;
+   d) use the Assets in a product whose primary purpose is distributing
+      music, ambience or audio asset files.
+
+4. ATTRIBUTION
+   No attribution is required. Credit (for example "BGM & Ambience by
+   RPG BGM & Ambience Loop Pack #5") is appreciated but optional.
+
+5. OWNERSHIP & PROVENANCE
+   The Assets are original procedural sound synthesis works created with
+   Sound Studio v10 (an offline, own-built Web Audio / JavaScript synthesis
+   tool). They contain no game-ripped, sampled, third-party or copyrighted
+   source material, and no generative-AI audio models were used.
+   All rights not expressly granted in this license are reserved by the author.
+
+6. TERMINATION
+   This license terminates automatically if you breach any term above. On
+   termination you must stop distributing the Assets and delete all copies.
+
+7. NO WARRANTY
+   The Assets are provided "as is", without warranty of any kind, express or
+   implied. The author is not liable for any claim, damage or loss arising from
+   the use of the Assets.
+
+8. ONE LICENSE HOLDER
+   This license is granted to one license holder (the purchaser / downloader)
+   and may not be transferred or resold.
+
+================================================================
+한국어 요약 (LICENSE SUMMARY)
+================================================================
+- 허용: 개인·상업 프로젝트(게임, 앱, 영상, 방송, 팟캐스트, 모드, 외주 작업 등)에서
+  무제한 사용, 편집·트리밍·루프·피치 변조·레이어·리믹스·편곡 가능. 출처 표시는 필수가 아닙니다(권장).
+- 금지: 음원 파일(또는 수정본) 자체를 단독으로 재판매·재배포·공유하거나 음악·배경음·환경음 팩,
+  에셋 스토어·무료 배포 사이트·공개 저장소·AI 학습 데이터셋에 올리는 행위, 원본 제작자 사칭.
+- 원본 제작물: 사운드 제작소 v10(자체 제작 오프라인 Web Audio 합성 도구)으로 절차적 합성한 순수
+  창작물이며, 게임 추출 음원·샘플링·타사 에셋·생성형 AI 오디오를 포함하지 않습니다.
+- 보증 없음(AS-IS). 약관 위반 시 라이선스가 자동 종료됩니다.
+- 라이선스는 구매자(다운로드 사용자) 1인에게 부여되며 양도·재판매할 수 없습니다.

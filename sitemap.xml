@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  프로토타입은 단일 정적 페이지(index.html)라 루트 주소만 수록합니다.
+  배포 도메인: https://didvudrb-tech.github.io/rank-spire/ (GitHub Pages)
+  (다음 단계: 카테고리/브랜드/질문별 정적 페이지 /tower/{key} · /brand/{slug} · /q/{slug} 를 생성해 함께 수록)
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://didvudrb-tech.github.io/rank-spire/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

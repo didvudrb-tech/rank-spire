@@ -1,0 +1,9 @@
+# GenRank API 키·캐시는 절대 커밋하지 않습니다
+.env
+.env.*
+data/.etag-cache.json
+data/*.tmp
+node_modules/
+.DS_Store
+Thumbs.db
+_site/
