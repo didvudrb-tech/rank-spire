@@ -12,7 +12,7 @@
   "siteBase": "https://www.genrank.com/ko-kr",
   "licenseNote": "GenRank.com Data는 출처 표기(출처: GenRank.com) 조건으로 자체 제품에 사용할 수 있습니다. 이 게임의 규칙 변환은 서비스 자체 설계이며 GenRank.com의 결론이 아닙니다."
  },
- "generatedAt": "2026-12-27T22:23:36.665Z",
+ "generatedAt": "2026-12-27T23:06:44.947Z",
  "week_start": "2026-12-27",
  "previous_week": "2026-12-20",
  "methodology_version": "7.3",
@@ -30,7 +30,7 @@
    "methodology_version": "7.3",
    "week_start": null,
    "measured_at": null,
-   "generated_at": "2026-12-27T22:21:13.447Z"
+   "generated_at": "2026-12-27T23:06:01.354Z"
   },
   "runs": [
    {
@@ -146,7 +146,7 @@
    "methodology_version": "7.3",
    "week_start": null,
    "measured_at": null,
-   "generated_at": "2026-12-27T22:21:16.015Z"
+   "generated_at": "2026-12-27T23:06:02.952Z"
   },
   "models": [
    {
@@ -407,7 +407,7 @@
      "methodology_version": "7.3",
      "week_start": "2026-12-27",
      "measured_at": null,
-     "generated_at": "2026-12-27T22:22:59.232Z"
+     "generated_at": "2026-12-27T23:06:07.985Z"
     },
     "category": {
      "key": "software-ai-assistants",
@@ -476,7 +476,7 @@
      "methodology_version": "7.3",
      "week_start": "2026-12-27",
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:01.461Z"
+     "generated_at": "2026-12-27T23:06:09.638Z"
     },
     "category": {
      "key": "software-ai-assistants",
@@ -583,7 +583,7 @@
      "methodology_version": "7.3",
      "week_start": "2026-12-27",
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:03.616Z"
+     "generated_at": "2026-12-27T23:06:11.805Z"
     },
     "category": {
      "key": "software-ai-assistants",
@@ -1077,7 +1077,7 @@
      "methodology_version": "7.3",
      "week_start": "2026-12-27",
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:05.813Z"
+     "generated_at": "2026-12-27T23:06:14.130Z"
     },
     "category": {
      "key": "software-ai-assistants",
@@ -2683,7 +2683,7 @@
      "methodology_version": "7.3",
      "week_start": "2026-12-27",
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:08.031Z"
+     "generated_at": "2026-12-27T23:06:16.187Z"
     },
     "category": {
      "key": "software-ai-assistants",
@@ -3425,7 +3425,7 @@
      "methodology_version": "7.3",
      "week_start": null,
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:10.317Z"
+     "generated_at": "2026-12-27T23:06:18.571Z"
     },
     "category": {
      "key": "software-ai-assistants",
@@ -3753,7 +3753,7 @@
      "methodology_version": "7.3",
      "week_start": "2026-12-27",
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:12.423Z"
+     "generated_at": "2026-12-27T23:06:20.657Z"
     },
     "category": {
      "key": "places-travel",
@@ -4046,7 +4046,7 @@
      "methodology_version": "7.3",
      "week_start": "2026-12-27",
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:14.612Z"
+     "generated_at": "2026-12-27T23:06:22.849Z"
     },
     "category": {
      "key": "places-travel",
@@ -4153,7 +4153,7 @@
      "methodology_version": "7.3",
      "week_start": "2026-12-27",
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:16.829Z"
+     "generated_at": "2026-12-27T23:06:25.088Z"
     },
     "category": {
      "key": "places-travel",
@@ -4647,7 +4647,7 @@
      "methodology_version": "7.3",
      "week_start": "2026-12-27",
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:18.997Z"
+     "generated_at": "2026-12-27T23:06:27.269Z"
     },
     "category": {
      "key": "places-travel",
@@ -6324,7 +6324,7 @@
      "methodology_version": "7.3",
      "week_start": "2026-12-27",
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:21.210Z"
+     "generated_at": "2026-12-27T23:06:29.474Z"
     },
     "category": {
      "key": "places-travel",
@@ -7084,7 +7084,7 @@
      "methodology_version": "7.3",
      "week_start": null,
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:23.760Z"
+     "generated_at": "2026-12-27T23:06:32.102Z"
     },
     "category": {
      "key": "places-travel",
@@ -7893,7 +7893,7 @@
      "methodology_version": "7.3",
      "week_start": "2026-12-27",
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:25.684Z"
+     "generated_at": "2026-12-27T23:06:33.873Z"
     },
     "category": {
      "key": "content-gaming-indie",
@@ -7962,7 +7962,7 @@
      "methodology_version": "7.3",
      "week_start": "2026-12-27",
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:27.810Z"
+     "generated_at": "2026-12-27T23:06:36.180Z"
     },
     "category": {
      "key": "content-gaming-indie",
@@ -8069,7 +8069,7 @@
      "methodology_version": "7.3",
      "week_start": "2026-12-27",
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:30.043Z"
+     "generated_at": "2026-12-27T23:06:38.181Z"
     },
     "category": {
      "key": "content-gaming-indie",
@@ -8563,7 +8563,7 @@
      "methodology_version": "7.3",
      "week_start": "2026-12-27",
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:32.247Z"
+     "generated_at": "2026-12-27T23:06:40.413Z"
     },
     "category": {
      "key": "content-gaming-indie",
@@ -10127,7 +10127,7 @@
      "methodology_version": "7.3",
      "week_start": "2026-12-27",
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:34.407Z"
+     "generated_at": "2026-12-27T23:06:42.683Z"
     },
     "category": {
      "key": "content-gaming-indie",
@@ -10941,7 +10941,7 @@
      "methodology_version": "7.3",
      "week_start": null,
      "measured_at": null,
-     "generated_at": "2026-12-27T22:23:36.603Z"
+     "generated_at": "2026-12-27T23:06:44.870Z"
     },
     "category": {
      "key": "content-gaming-indie",
