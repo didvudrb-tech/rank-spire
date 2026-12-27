@@ -4,9 +4,9 @@
 #   1) Settings → Pages → Source: GitHub Actions  (이 저장소는 이미 설정되어 있습니다)
 #   2) Settings → Secrets and variables → Actions → New repository secret
 #      Name: GENRANK_API_KEY   Value: grk_...   (키는 저장소 파일·화면 어디에도 넣지 않습니다)
-#      → 시크릿이 없어도 이 워크플로는 실패하지 않고, 저장소에 있는
-#        data/genrank-snapshot.json (샘플 데이터)을 그대로 Pages 에 배포합니다.
-#   3) (선택) Variables → GENRANK_FEATURED_KEYS = 'ai-search-tools,domestic-travel,indie-game-engines'
+#      → 시크릿이 없어도 이 워크플로는 실패하지 않고, 저장소에 커밋된
+#        data/genrank-snapshot.json 을 그대로 Pages 에 배포합니다.
+#   3) (선택) Variables → GENRANK_FEATURED_KEYS = 'software-ai-assistants,places-travel,content-gaming-indie'
 # 규칙: 한국어 지수는 일요일 00:00 KST 에 측정을 시작해 완료되므로, 일 한도가 낮은 일요일을 피해
 #       월요일 09:00 KST(cron 00:00 UTC)에 실행합니다. 수동 실행(workflow_dispatch)도 가능합니다.
 name: GenRank weekly snapshot + Pages
@@ -56,7 +56,7 @@ jobs:
       - name: Skip snapshot fetch (GENRANK_API_KEY secret not set)
         if: ${{ env.HAS_GENRANK_KEY != 'true' }}
         run: |
-          echo "GENRANK_API_KEY 시크릿이 아직 없습니다. 저장소의 기존 data/genrank-snapshot.json (샘플 데이터)을 그대로 배포합니다."
+          echo "GENRANK_API_KEY 시크릿이 아직 없습니다. 저장소에 커밋된 data/genrank-snapshot.json 을 그대로 배포합니다."
 
       - name: Commit refreshed snapshot
         if: ${{ env.HAS_GENRANK_KEY == 'true' && steps.fetch.outcome == 'success' }}
